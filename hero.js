@@ -6,13 +6,14 @@ function drawLogo(ctx,img,k,cx,cy,sz,a){if(a<=0||!img.complete)return;ctx.save()
 var cv=document.getElementById('herocv');if(!cv)return;
 var ctx=cv.getContext('2d');if(getComputedStyle(cv.parentElement).position==='static')cv.parentElement.style.position='relative';cv.parentElement.style.overflow='hidden';
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-var W,H,dpr,S,CX,CY,mobile,T=27;
+var W,H,dpr,S,CX,CY,mobile,T=27,RW,RH,K=1,OX=0,OY=0;
 var MX=11.5,MY=3.8,WH=2.6,INK='17,17,17',OR='232,89,12';
 var yaw,cY,sY,sinP,cosP,hs,P_;
 function cl(x){return x<0?0:x>1?1:x}
 function ease(x){x=cl(x);return x*x*(3-2*x)}
 function lerp(a,b,t){return a+(b-a)*t}
-function size(){var r=cv.parentElement.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);mobile=W<700;
+function size(){var r=cv.parentElement.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);RW=r.width;RH=r.height;cv.width=Math.round(RW*dpr);cv.height=Math.round(RH*dpr);cv.style.opacity='1';mobile=RW<700;
+ if(mobile){K=.42;W=300;H=230;OX=RW-14-W*K;OY=10}else{W=RW;H=RH;K=1;OX=0;OY=0}
  var aw=mobile?W*.96:W*.50;CX=mobile?W/2:W*.745;CY=H*.52;S=Math.min(aw/29,H*.80/15.5);}
 function B(x0,x1,y0,y1,z0,z1){return{x0:x0,x1:x1,y0:y0,y1:y1,z0:z0,z1:z1}}
 // ---- generisk, påhittad modell (ingen verklig byggnad) ----
@@ -168,7 +169,7 @@ function titleblock(s){
  rows.forEach(function(r,i){var yy=y+4+i*14,on=s.stage===i+1;ctx.fillStyle=ink(on?.92:.12);ctx.fillRect(x+8,yy+3,6,6);text(r,x+20,yy+10,9,on?600:400,on?.95:.5)});
  ctx.strokeStyle=ink(.2);ctx.beginPath();ctx.moveTo(x,y+h-14);ctx.lineTo(x+w,y+h-14);ctx.stroke();text('GENERISKT EXEMPEL · P.I. AB',x+8,y+h-4,7.5,500,.55);ctx.restore()}
 function draw(t){
- t=((t%T)+T)%T;var s=state(t);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.lineJoin='round';
+ t=((t%T)+T)%T;var s=state(t);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
  sinP=Math.sin(s.p);cosP=Math.cos(s.p);hs=s.hs;yaw=s.yaw;cY=Math.cos(yaw);sY=Math.sin(yaw);
  var cur=scene(s,t);
  planLayer(s,t);dimLayer(s);pointsLayer(s);callout(s,cur);titleblock(s);ctx.globalAlpha=1;drawLogo(ctx,LG,'PIS',mobile?W/2:W*.745,H*.5,Math.min(H*.5,W*.28),s.gl)}
