@@ -1,6 +1,6 @@
 (function(){
 var cv=document.getElementById('herocv');if(!cv)return;
-var ctx=cv.getContext('2d');
+var ctx=cv.getContext('2d');if(getComputedStyle(cv.parentElement).position==='static')cv.parentElement.style.position='relative';cv.parentElement.style.overflow='hidden';
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 var W,H,dpr,S,CX,CY,mobile,T=27;
 var MX=11.5,MY=3.8,WH=2.6,INK='17,17,17',OR='232,89,12';
