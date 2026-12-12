@@ -1,4 +1,8 @@
 (function(){
+var LOGOS={"PIS": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" color=\"#111\"><rect x=\"6\" y=\"6\" width=\"108\" height=\"108\" rx=\"22\" ry=\"22\" fill=\"none\" stroke=\"#111\" stroke-width=\"10\"/><g fill=\"#111\"><rect x=\"33\" y=\"33\" width=\"12\" height=\"54\"/><rect x=\"54\" y=\"33\" width=\"12\" height=\"54\"/><rect x=\"75\" y=\"33\" width=\"12\" height=\"54\"/></g></svg>", "PIB": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" color=\"#111\"><rect x=\"6\" y=\"6\" width=\"108\" height=\"108\" rx=\"22\" ry=\"22\" fill=\"none\" stroke=\"#111\" stroke-width=\"10\"/><g fill=\"#111\"><polygon points=\"33,87 33,55 50,40 50,87\"/><polygon points=\"58,87 58,40 87,20 87,87\"/></g></svg>", "PIT": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" color=\"#111\"><rect x=\"6\" y=\"6\" width=\"108\" height=\"108\" rx=\"22\" ry=\"22\" fill=\"none\" stroke=\"#111\" stroke-width=\"10\"/><g fill=\"#111\"><rect x=\"32\" y=\"32\" width=\"22\" height=\"22\" rx=\"6\"/><rect x=\"66\" y=\"32\" width=\"22\" height=\"22\" rx=\"6\"/><rect x=\"32\" y=\"66\" width=\"22\" height=\"22\" rx=\"6\"/><rect x=\"66\" y=\"66\" width=\"22\" height=\"22\" rx=\"6\"/></g></svg>", "PIK": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" color=\"#111\"><rect x=\"6\" y=\"6\" width=\"108\" height=\"108\" rx=\"22\" ry=\"22\" fill=\"none\" stroke=\"#111\" stroke-width=\"10\"/><g fill=\"#111\"><polygon points=\"52,38 60,27 68,38\"/><rect x=\"52\" y=\"38\" width=\"16\" height=\"12\"/><polygon points=\"51,52 69,52 75,90 45,90\"/><rect x=\"44\" y=\"64\" width=\"32\" height=\"7\" fill=\"#fff\"/><polygon points=\"49,44 28,35 28,53\"/><polygon points=\"71,44 92,35 92,53\"/></g></svg>"};
+var LABEL={PIS:'Skyddsrum',PIB:'Byggprocess',PIT:'Tech',PIK:'Krishantering'};
+function mkImg(k){var i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(LOGOS[k]);return i}
+function drawLogo(ctx,img,k,cx,cy,sz,a){if(a<=0||!img.complete)return;ctx.save();ctx.globalAlpha=a;var s=sz*(.92+.08*a);ctx.drawImage(img,cx-s/2,cy-s/2-14,s,s);ctx.fillStyle='rgba(17,17,17,.95)';ctx.textAlign='center';ctx.font='700 '+Math.max(11,sz*.1)+'px Poppins,sans-serif';ctx.fillText('PROGRESS IN',cx,cy+sz/2+10);ctx.font='400 '+Math.max(12,sz*.11)+'px Poppins,sans-serif';ctx.fillText(LABEL[k],cx,cy+sz/2+10+sz*.13);ctx.restore()}
 var cv=document.getElementById('herocv');if(!cv)return;
 var ctx=cv.getContext('2d');if(getComputedStyle(cv.parentElement).position==='static')cv.parentElement.style.position='relative';cv.parentElement.style.overflow='hidden';
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -45,7 +49,7 @@ var syms=[['01',3.6,-1.9,3.6,-.4],['04',10,-1.9,10,-.4],['20',16.5,-1.9,16.5,-.4
 // ---- tillstånd per tid ----
 function state(t){
  var s={};var d90=Math.PI/2,d36=36*Math.PI/180;
- var a=ease((t-7.5)/3),b=ease((t-23)/2.5);
+ var a=ease((t-7.5)/3),b=0;
  var k=a*(1-b);
  s.p=lerp(d90,d36,k);s.hs=k;
  var y1=lerp(0,-.5,a);
@@ -53,14 +57,14 @@ function state(t){
  if(t>=23)yv=lerp(-.5+12.5*.07,0,b);
  s.yaw=yv;
  s.drawT=t<7?t:99;
- s.planA=t<7.5?1:t<9.3?1-ease((t-7.5)/1.8):t>24?ease((t-24)/1.2):0;
- s.ga=t<16.5?1:t<17.3?lerp(1,.16,ease((t-16.5)/.8)):t<22.6?.16:lerp(.16,1,ease((t-22.6)/1.2));
- s.pa=t<16.8?0:t<17.4?ease((t-16.8)/.6):t<23?1:1-ease((t-23)/1.2);
+ s.planA=t<7.5?1:t<9.3?1-ease((t-7.5)/1.8):0;
+ s.ga=t<16.5?1:t<17.3?lerp(1,.16,ease((t-16.5)/.8)):.16;
+ s.pa=t<16.8?0:t<17.4?ease((t-16.8)/.6):1;
  s.sweep=lerp(-1.5,25.6,cl((t-16.8)/4.4));
  s.sw=(t>16.8&&t<21.6)?1:0;
- s.dimA=ease((t-20)/.8)*(1-ease((t-23)/.8));
- s.g=t<.4?t/.4:t>26.3?(27-t)/.7:1;
- s.stage=t<8?1:t<16.7?2:t<24.5?3:1;
+ s.dimA=ease((t-20)/.8);
+ s.g=(t<.4?t/.4:1)*(t>22.4?1-ease((t-22.4)/.8):1);s.gl=ease((t-23.4)/.8)*(t>26.3?(27-t)/.7:1);
+ s.stage=t<8?1:t<16.7?2:3;
  return s}
 function pr(x,y,z){var dx=x-MX,dy=y-MY,u=cY*dx-sY*dy,v=sY*dx+cY*dy;return[CX+u*S,CY-(v*sinP+z*hs*cosP)*S,-v*cosP+z*hs*sinP]}
 function ink(a){return'rgba('+INK+','+a+')'}
@@ -167,7 +171,8 @@ function draw(t){
  t=((t%T)+T)%T;var s=state(t);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.lineJoin='round';
  sinP=Math.sin(s.p);cosP=Math.cos(s.p);hs=s.hs;yaw=s.yaw;cY=Math.cos(yaw);sY=Math.sin(yaw);
  var cur=scene(s,t);
- planLayer(s,t);dimLayer(s);pointsLayer(s);callout(s,cur);titleblock(s);ctx.globalAlpha=1}
+ planLayer(s,t);dimLayer(s);pointsLayer(s);callout(s,cur);titleblock(s);ctx.globalAlpha=1;drawLogo(ctx,LG,'PIS',mobile?W/2:W*.745,H*.5,Math.min(H*.5,W*.28),s.gl)}
+var LG=mkImg('PIS');
 var raf,t0=null,run=false;
 function loop(ts){if(!run)return;if(t0===null)t0=ts;draw((ts-t0)/1000);raf=requestAnimationFrame(loop)}
 function start(){if(run||reduce)return;run=true;t0=null;raf=requestAnimationFrame(loop)}
