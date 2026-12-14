@@ -6,7 +6,7 @@ function drawLogo(ctx,img,k,cx,cy,sz,a){if(a<=0||!img.complete)return;ctx.save()
 var cv=document.getElementById('herocv');if(!cv)return;
 var ctx=cv.getContext('2d');if(getComputedStyle(cv.parentElement).position==='static')cv.parentElement.style.position='relative';cv.parentElement.style.overflow='hidden';
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-var W,H,dpr,S,CX,CY,mobile,T=27,RW,RH,K=1,OX=0,OY=0;
+var W,H,dpr,S,CX,CY,mobile,T=34,RW,RH,K=1,OX=0,OY=0;
 var MX=11.5,MY=3.8,WH=2.6,INK='17,17,17',OR='232,89,12';
 var yaw,cY,sY,sinP,cosP,hs,P_;
 function cl(x){return x<0?0:x>1?1:x}
@@ -24,15 +24,23 @@ E('IfcWall','Yttervägg S',[['Material','Betong C30/37'],['Tjocklek','400 mm'],[
 E('IfcWall','Yttervägg N',[],[B(-.4,20.4,8,8.4,0,WH)],[0,0,0]);
 E('IfcWall','Yttervägg V',[],[B(-.4,0,0,8,0,WH)],[0,0,0]);
 E('IfcWall','Vägg Ö',[],[B(20,20.4,-.4,2.5,0,WH),B(20,20.4,5.5,8.4,0,WH)],[0,0,0]);
-E('IfcWall','Slussvägg',[],[B(20.4,24.4,2.1,2.5,0,WH),B(20.4,24.4,5.5,5.9,0,WH),B(24,24.4,2.5,5.5,0,WH)],[0,0,0]);
+E('IfcSpace','Luftsluss',[['Typ','Luftsluss'],['Funktion','Passage vid övertryck'],['Dörrar','2 st skyddsdörr']],[B(20.4,24.4,2.1,2.5,0,WH),B(20.4,24.4,5.5,5.9,0,WH),B(24,24.4,2.5,5.5,0,WH)],[0,0,0]);
 for(var i=0;i<6;i++){var cx=3+3.2*i;E('IfcColumn','Pelare 500x500',[['Material','Betong C30/37'],['Höjd','2 600 mm'],['Bärande','Ja']],[B(cx-.25,cx+.25,3.75,4.25,0,WH)],[cx,4,1.3])}
-E('IfcDoor','Skyddsdörr',[['Material','Stål'],['Bredd','1 800 mm'],['Typ','Dubbel']],[B(24.4,24.6,3.1,4.9,0,2.1)],[24.5,4,1.1]);
-E('IfcDuctSegment','Frånluftskanal',[['Dimension','D160'],['System','Fredsventilation'],['Längd','18 000 mm']],[B(1,19,7.6,7.9,2,2.3)],[6,7.75,2.15]);
+E('IfcDoor','Skyddsdörr',[['Material','Stål'],['Bredd','1 800 mm'],['Placering','Luftsluss']],[B(24.4,24.6,3.1,4.9,0,2.1)],[24.5,4,1.1]);
+E('IfcDuctSegment','Tilluftsrör',[['Form','Runt rör'],['Dimension','Ø100'],['System','Tilluft']],[B(1,19,7.6,7.9,2,2.3)],[6,7.75,2.15]);
 var tanks=[];for(i=0;i<4;i++)for(var j=0;j<3;j++)tanks.push({cx:12.4+.9*i,cy:1.2+.9*j,r:.38,z0:0,z1:1.1});
 E('IfcTank','Vattentunna',[['Volym','100 l'],['Antal','12 st'],['Material','Plast']],[],[13.3,2.1,.9],tanks);
 els[els.length-1].c=tanks;
+E('IfcSanitaryTerminal','TC-utrymme',[['Typ','Torrtoalett'],['Antal','3 st'],['Placering','Avskilt utrymme']],[B(.6,1.2,.8,1.4,0,.45),B(.6,1.2,2.1,2.7,0,.45),B(.6,1.2,3.4,4.0,0,.45)],[.9,2.1,.4]);
+E('IfcAirTerminal','Utblås',[['System','Tilluft'],['Typ','Utblås'],['Dimension','Ø100']],[B(4.6,5,7.55,7.95,1.55,2),B(9.6,10,7.55,7.95,1.55,2),B(14.6,15,7.55,7.95,1.55,2)],[9.8,7.75,1.7]);
+E('IfcDoor','Reservutgång',[['Typ','Reservutgång'],['Utförande','Schakt med lucka'],['Funktion','Andra utrymningsväg']],[B(13.8,14.1,-3.2,-.4,0,WH),B(16.1,16.4,-3.2,-.4,0,WH),B(13.8,16.4,-3.5,-3.2,0,WH),B(14.2,15.9,-2.9,-.5,2.1,2.3)],[15,-1.8,1.2]);
+E('IfcValve','Stötvågsventil',[['Typ','Stötvågsventil'],['System','Tilluft'],['Funktion','Skydd mot tryckstöt']],[B(.1,.9,7.1,7.9,1.5,2.5)],[.5,7.5,2.2]);
+E('IfcFan','Fläkt med handvev',[['Typ','Skyddsrumsfläkt'],['Drift','El och handvev'],['System','Tilluft']],[B(1.3,2.2,7.1,7.9,0,.9)],[1.75,7.5,.5]);
+E('IfcFilter','Filter',[['Typ','Skyddsrumsfilter'],['System','Tilluft'],['Funktion','Filtrerar tilluft']],[B(2.5,3.5,7.0,7.9,0,1.5)],[3,7.4,.8]);
+E('IfcSensor','Övertrycksmätare',[['Typ','Övertrycksmätare'],['Funktion','Visar övertryck i rummet'],['Placering','Vägg']],[B(4.3,4.8,7.8,8,1.3,1.7)],[4.55,7.9,1.5]);
+E('IfcSpace','Skyddsrumsförråd',[['Typ','Förråd med nätvägg'],['Innehåll','Grundutrustning'],['Placering','Bakre delen']],[B(16.5,16.55,4.4,7.6,0,WH),B(19.45,19.5,4.4,7.6,0,WH),B(16.5,19.5,4.4,4.45,0,WH)],[18,4.4,1.3]);
 var slabEl={t:'IfcSlab',n:'Golvplatta',p:[['Material','Betong C30/37'],['Tjocklek','300 mm'],['Yta','180 m²']],a:[4,3,-.15]};
-var cycle=[els[0],els[5],slabEl,els[11],els[12],els[13]];
+var cycle=[els[0],els[4],els[5],els[17],els[18],els[19],els[12],els[15],els[20],els[14],els[13],els[21],els[11],els[16]];
 // punktmoln
 var pts=[];(function(){var s=7;function r(){s=(s*16807)%2147483647;return s/2147483647}
  function face(x0,x1,y0,y1,z0,z1,d){var a=Math.abs((x1-x0)*(y1-y0))+Math.abs((x1-x0)*(z1-z0))+Math.abs((y1-y0)*(z1-z0));var n=Math.round(a*d);for(var k=0;k<n;k++){if(r()<.14)continue;pts.push(x0+(x1-x0)*r()+(r()-.5)*.05,y0+(y1-y0)*r()+(r()-.5)*.05,z0+(z1-z0)*r()+(r()-.5)*.05)}}
@@ -50,22 +58,21 @@ var syms=[['01',3.6,-1.9,3.6,-.4],['04',10,-1.9,10,-.4],['20',16.5,-1.9,16.5,-.4
 // ---- tillstånd per tid ----
 function state(t){
  var s={};var d90=Math.PI/2,d36=36*Math.PI/180;
- var a=ease((t-7.5)/3),b=0;
- var k=a*(1-b);
- s.p=lerp(d90,d36,k);s.hs=k;
- var y1=lerp(0,-.5,a);
- var yv=t<10.5?y1:(t<23?-.5+(t-10.5)*.07:-.5+12.5*.07);
- if(t>=23)yv=lerp(-.5+12.5*.07,0,b);
- s.yaw=yv;
- s.drawT=t<7?t:99;
- s.planA=t<7.5?1:t<9.3?1-ease((t-7.5)/1.8):0;
- s.ga=t<16.5?1:t<17.3?lerp(1,.16,ease((t-16.5)/.8)):.16;
- s.pa=t<16.8?0:t<17.4?ease((t-16.8)/.6):1;
- s.sweep=lerp(-1.5,25.6,cl((t-16.8)/4.4));
- s.sw=(t>16.8&&t<21.6)?1:0;
- s.dimA=ease((t-20)/.8);
- s.g=(t<.4?t/.4:1)*(t>22.4?1-ease((t-22.4)/.8):1);s.gl=ease((t-23.4)/.8)*(t>26.3?(27-t)/.7:1);
- s.stage=t<8?1:t<16.7?2:3;
+ var a=ease((t-12.8)/3);
+ s.p=lerp(d36,d90,a);s.hs=1-a;
+ s.yaw=lerp(-.5+Math.min(t,12.8)*.07,0,a);
+ s.drawT=99;
+ s.planA=t<14.3?0:t<15.5?ease((t-14.3)/1.2):t<19.5?1:lerp(1,.15,ease((t-19.5)/1));
+ s.ga=t<5?0:t<6.2?ease((t-5)/1.2):t<19.5?1:lerp(1,.15,ease((t-19.5)/1));
+ s.pa=t<.8?0:t<5.5?1:1-ease((t-5.5)/1.2);
+ s.sweep=lerp(-1.5,25.6,cl((t-.8)/4.2));
+ s.sw=(t>.8&&t<5)?1:0;
+ s.dimA=ease((t-4)/.6)*(1-ease((t-6)/.6));
+ var fo=t>29?1-ease((t-29)/.8):1;
+ s.g=(t<.4?t/.4:1)*fo;s.fo=fo;
+ s.gl=ease((t-29.8)/.8)*(t>33.3?(34-t)/.7:1);
+ s.docA=ease((t-19.8)/.8)*fo;s.doc2=ease((t-24.6)/.6)*fo;s.doc1=s.docA*(1-ease((t-24.3)/.5));
+ s.stage=t<6.5?1:t<13?2:t<19.5?3:4;
  return s}
 function pr(x,y,z){var dx=x-MX,dy=y-MY,u=cY*dx-sY*dy,v=sY*dx+cY*dy;return[CX+u*S,CY-(v*sinP+z*hs*cosP)*S,-v*cosP+z*hs*sinP]}
 function ink(a){return'rgba('+INK+','+a+')'}
@@ -116,7 +123,7 @@ function scene(s,t){
  sinP=Math.sin(s.p);cosP=Math.cos(s.p);hs=s.hs;yaw=s.yaw;cY=Math.cos(yaw);sY=Math.sin(yaw);
  var g=s.g,ga=s.ga*g;ctx.globalAlpha=1;
  var d=s.drawT,hl=null;
- var cur=-1;if(t>=10.8&&t<16.5)cur=Math.floor((t-10.8)/.95)%cycle.length;
+ var cur=-1;if(t>=6.8&&t<12.8)cur=Math.floor((t-6.8)/.42)%cycle.length;
  // golvplatta
  if(hs>.02){ctx.globalAlpha=ga*Math.min(1,hs*2);slabs.forEach(function(b){drawBox(b,{sa:.95,ta:.97,line:.6,lw:.9,hl:cycle[cur]===slabEl})});ctx.globalAlpha=1}
  var items=[];
@@ -164,15 +171,30 @@ function callout(s,cur){
  e.p.forEach(function(r,i){var y=py+38+(i+1)*17-2;ctx.strokeStyle=ink(.12);ctx.beginPath();ctx.moveTo(px+8,y-12);ctx.lineTo(px+pw-8,y-12);ctx.stroke();text(r[0],px+8,y,9,400,.55);text(r[1],px+pw-8,y,9,500,.85,'right')});
  ctx.restore()}
 function titleblock(s){
- if(mobile)return;var w=176,h=64,x=W-w-18,y=H-h-14,g=s.g;ctx.save();ctx.globalAlpha=g;ctx.fillStyle='rgba(255,255,255,.96)';ctx.fillRect(x,y,w,h);ctx.strokeStyle=ink(.85);ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
- var rows=['01  PLAN  1:50','02  3D-MODELL · IFC','03  INMÄTNING · PUNKTMOLN'];
+ if(mobile)return;var w=190,h=78,x=W-w-18,y=H-h-14,g=s.g;ctx.save();ctx.globalAlpha=g;ctx.fillStyle='rgba(255,255,255,.96)';ctx.fillRect(x,y,w,h);ctx.strokeStyle=ink(.85);ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
+ var rows=['01  INMÄTNING · PUNKTMOLN','02  IFC-MODELL (BIM)','03  ORDNINGSTÄLLANDE RITNING','04  ARBETSBESKRIVNING'];
  rows.forEach(function(r,i){var yy=y+4+i*14,on=s.stage===i+1;ctx.fillStyle=ink(on?.92:.12);ctx.fillRect(x+8,yy+3,6,6);text(r,x+20,yy+10,9,on?600:400,on?.95:.5)});
  ctx.strokeStyle=ink(.2);ctx.beginPath();ctx.moveTo(x,y+h-14);ctx.lineTo(x+w,y+h-14);ctx.stroke();text('GENERISKT EXEMPEL · P.I. AB',x+8,y+h-4,7.5,500,.55);ctx.restore()}
+function card(al,g,title,sub,items,tt,t,mode){
+ if(al<.01)return;var w=S*11,h=S*14.5,x=CX-w/2,y=CY-h/2,pad=w*.09,fs=Math.max(5,w*.05);
+ ctx.save();ctx.globalAlpha=al*g;ctx.fillStyle='rgba(0,0,0,.07)';ctx.fillRect(x+4,y+5,w,h);ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);ctx.strokeStyle=ink(.85);ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
+ text(title,x+pad,y+pad+fs,fs*1.25,700,.95);text(sub,x+pad,y+pad+fs*2.7,fs*.8,400,.55);
+ ctx.strokeStyle=ink(.4);ctx.beginPath();ctx.moveTo(x+pad,y+pad+fs*3.5);ctx.lineTo(x+w-pad,y+pad+fs*3.5);ctx.stroke();
+ items.forEach(function(r,i){var yy=y+pad+fs*5.6+i*fs*2.5,t0=tt+i*.5,k=cl((t-t0)/.5),c=cl((t-t0-.4)/.4);
+  if(mode==1){ctx.strokeStyle=ink(.8);ctx.lineWidth=1;ctx.strokeRect(x+pad,yy-fs*.9,fs*.95,fs*.95);
+   if(c>0){ctx.strokeStyle='rgb('+OR+')';ctx.lineWidth=1.5;ctx.beginPath();var bx=x+pad+fs*.12,by=yy-fs*.4;ctx.moveTo(bx,by);ctx.lineTo(bx+fs*.3*Math.min(1,c*2.5),by+fs*.35*Math.min(1,c*2.5));if(c>.4){var q=(c-.4)/.6;ctx.lineTo(bx+fs*.3+fs*.55*q,by+fs*.35-fs*.8*q)}ctx.stroke()}
+   ctx.save();ctx.beginPath();ctx.rect(x+pad+fs*1.5,yy-fs*1.3,(w-2*pad-fs*1.5)*k,fs*1.8);ctx.clip();text(r[0],x+pad+fs*1.5,yy,fs*.85,400,.85);ctx.restore()}
+  else{ctx.strokeStyle=ink(.2);ctx.beginPath();ctx.moveTo(x+pad,yy+fs*.7);ctx.lineTo(x+w-pad,yy+fs*.7);ctx.stroke();
+   ctx.save();ctx.globalAlpha=al*g*k;text(r[1],x+pad,yy,fs*.85,700,.9);text(r[0],x+pad+fs*3,yy,fs*.85,400,.85);ctx.restore()}});
+ ctx.restore()}
+function docLayer(s,t){
+ card(s.doc1||0,s.g,'ARBETSBESKRIVNING','Iordningställande av skyddsrum · exempel',[['Inventering av utrustning'],['Stötvågsventil, fläkt och filter'],['TC-utrymme och vattentunnor'],['Luftsluss och skyddsdörrar'],['Reservutgång och tätning'],['Övertrycksmätare och slutkontroll']],20.6,t,1);
+ card(s.doc2||0,s.g,'UTRUSTNINGSLISTA','Skyddsrumsförråd · exempel',[['Vattentunnor med lock','12 st'],['Toalettkärl med lock','24 st'],['Brytspett','1 st'],['Spade','1 st'],['Verktygslåda','1 st'],['Nyckelsats','1 st']],25,t,2)}
 function draw(t){
  t=((t%T)+T)%T;var s=state(t);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
  sinP=Math.sin(s.p);cosP=Math.cos(s.p);hs=s.hs;yaw=s.yaw;cY=Math.cos(yaw);sY=Math.sin(yaw);
  var cur=scene(s,t);
- planLayer(s,t);dimLayer(s);pointsLayer(s);callout(s,cur);titleblock(s);ctx.globalAlpha=1;drawLogo(ctx,LG,'PIS',mobile?W/2:W*.745,H*.5,Math.min(H*.5,W*.28),s.gl)}
+ planLayer(s,t);dimLayer(s);pointsLayer(s);callout(s,cur);docLayer(s,t);titleblock(s);ctx.globalAlpha=1;drawLogo(ctx,LG,'PIS',mobile?W/2:W*.745,H*.5,Math.min(H*.5,W*.28),s.gl)}
 var LG=mkImg('PIS');
 var raf,t0=null,run=false;
 function loop(ts){if(!run)return;if(t0===null)t0=ts;draw((ts-t0)/1000);raf=requestAnimationFrame(loop)}
