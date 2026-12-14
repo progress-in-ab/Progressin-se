@@ -7,7 +7,7 @@ var cv=document.getElementById('herocv');if(!cv)return;
 var ctx=cv.getContext('2d');if(getComputedStyle(cv.parentElement).position==='static')cv.parentElement.style.position='relative';cv.parentElement.style.overflow='hidden';
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 var PARK=true;
-var W,H,dpr,S,CX,CY,mobile,T=PARK?32.5:40,SG=PARK?[[6.8,12.8,2.4]]:[[6.8,12.8,2.4],[33.6,34.4,3],[34.4,36.8,3],[36.8,37.3,3]],TR=T+SG.reduce(function(m,q){return m+(q[1]-q[0])*(q[2]-1)},0),RW,RH,K=1,OX=0,OY=0;
+var W,H,dpr,S,CX,CY,mobile,T=PARK?32.5:40,SG=PARK?[[6.8,12.8,1.3]]:[[6.8,12.8,1.3],[33.6,34.4,3],[34.4,36.8,3],[36.8,37.3,3]],TR=T+SG.reduce(function(m,q){return m+(q[1]-q[0])*(q[2]-1)},0),RW,RH,K=1,OX=0,OY=0;
 var PW=20,PD=8,DIMTXT='20 000',DIMM='20,00 m',MESH=null;
 var MX=11.5,MY=3.8,WH=2.6,INK='17,17,17',OR='232,89,12';
 var yaw,cY,sY,sinP,cosP,hs,P_;
@@ -129,8 +129,8 @@ function scene(s,t){
  var g=s.g,ga=s.ga*g;ctx.globalAlpha=1;
  var d=s.drawT,hl=null;
  var cur=-1,n0=cycle.length;CF={a:-1,b:-1,f:1};
- if(t>=6.8&&t<12.8){var q=(t-6.8)/.42,fl=Math.floor(q);cur=fl%n0;CF={a:cur,b:fl>0?(fl-1)%n0:-1,f:q-fl}}
- else if(t>=12.8&&t<13.22){var q2=(t-12.8)/.42,fl2=Math.floor((12.8-6.8)/.42);CF={a:-1,b:fl2%n0,f:q2}}
+ if(t>=6.8&&t<12.8){var q=(t-6.8)/1.0,fl=Math.floor(q);cur=fl%n0;CF={a:cur,b:fl>0?(fl-1)%n0:-1,f:q-fl}}
+ else if(t>=12.8&&t<13.3){var q2=(t-12.8)/.5,fl2=Math.floor((12.8-6.8)/1.0-1e-6);CF={a:-1,b:fl2%n0,f:q2}}
  if(MESH){meshScene(s,t,cur);return cur}
  // golvplatta
  if(hs>.02){ctx.globalAlpha=ga*Math.min(1,hs*2);slabs.forEach(function(b){drawBox(b,{sa:.95,ta:.97,line:.6,lw:.9,hl:cycle[cur]===slabEl})});ctx.globalAlpha=1}
@@ -179,8 +179,8 @@ function callout(s,cur,pg){
  e.p.forEach(function(r,i){var y=py+38+(i+1)*17-2;ctx.strokeStyle=ink(.12);ctx.beginPath();ctx.moveTo(px+8,y-12);ctx.lineTo(px+pw-8,y-12);ctx.stroke();text(r[0],px+8,y,9,400,.55);text(r[1],px+pw-8,y,9,500,.85,'right')});
  ctx.restore()}
 function titleblock(s){
- if(mobile)return;var w=218,h=92,x=W-w-18,y=H-h-14,g=s.g;ctx.save();ctx.globalAlpha=g;ctx.fillStyle='rgba(255,255,255,.96)';ctx.fillRect(x,y,w,h);ctx.strokeStyle=ink(.85);ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
- var rows=['01  INMÄTNING · PUNKTMOLN','02  PIS BIM-MODELL','03  ORDNINGSTÄLLANDE RITNING','04  YTTRANDE OCH INVENTERING','05  KOMPONENTER OCH DETALJ'];
+ if(mobile)return;var w=218,h=78,x=W-w-18,y=H-h-14,g=s.g;ctx.save();ctx.globalAlpha=g;ctx.fillStyle='rgba(255,255,255,.96)';ctx.fillRect(x,y,w,h);ctx.strokeStyle=ink(.85);ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
+ var rows=['01  INMÄTNING · PUNKTMOLN','02  PIS BIM-MODELL','03  ORDNINGSTÄLLANDE RITNING','04  YTTRANDE OCH INVENTERING'];
  rows.forEach(function(r,i){var yy=y+4+i*14,on=s.stage===i+1;ctx.fillStyle=ink(on?.92:.12);ctx.fillRect(x+8,yy+3,6,6);text(r,x+20,yy+10,9,on?600:400,on?.95:.5)});
  ctx.strokeStyle=ink(.2);ctx.beginPath();ctx.moveTo(x,y+h-14);ctx.lineTo(x+w,y+h-14);ctx.stroke();text('EXEMPEL · P.I. AB',x+8,y+h-4,7.5,500,.55);ctx.restore()}
 function tm(str,sz,w){ctx.font=(w||400)+' '+sz+'px Poppins,sans-serif';return ctx.measureText(str).width}
@@ -388,7 +388,7 @@ function meshInit(d){
  var P=meshProps(),order=['Luftsluss','Skyddsrumsdörr','Pelare0','Stötvågsventil','Ventilationsaggregat','Filter','Tilluft','Övertrycksmätare','TC-utrymme','Vattentunnor','Reservutgång','Genomföring'],cyc=[];
  order.forEach(function(k){var m=P[k];if(!m)return;var best=null,sx=0,sy=0,sz=0,c=0;MP.forEach(function(p){if(m[3].indexOf(p.n)>=0){sx+=p.cx;sy+=p.cy;sz+=p.cz;c++}});if(!c)return;sx/=c;sy/=c;sz/=c;var bd=1e9;MP.forEach(function(p){if(m[3].indexOf(p.n)>=0){var dd=Math.hypot(p.cx-sx,p.cy-sy);if(dd<bd){bd=dd;best=p}}});
   cyc.push({t:m[0],n:m[1],p:m[2],a:[best.cx,best.cy,best.cz+.1],cats:m[3],key:k})});
- cycle=cyc;
+ var KEEP=['Luftsluss','Stötvågsventil','Ventilationsaggregat','Filter','Vattentunnor','Reservutgång'];cycle=cyc.filter(function(c){return KEEP.indexOf(c.key)>=0});
  // punktmoln från ytorna
  var rs=11;function rnd(){rs=(rs*16807)%2147483647;return rs/2147483647}
  var cum=[],tot=0,tri=[];for(var i=0;i<nf;i++){var a=MF[i*3],b=MF[i*3+1],c2=MF[i*3+2];var ux=MV[b*3]-MV[a*3],uy=MV[b*3+1]-MV[a*3+1],uz=MV[b*3+2]-MV[a*3+2],vx=MV[c2*3]-MV[a*3],vy=MV[c2*3+1]-MV[a*3+1],vz=MV[c2*3+2]-MV[a*3+2];var ar=.5*Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx);tot+=ar;cum.push(tot)}
