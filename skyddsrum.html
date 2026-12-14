@@ -39,6 +39,27 @@
   </div>
   </div>
 
+  <section id="lagen">
+    <div class="wrap">
+      <h2>Fred och skyddsrumsdrift</h2>
+      <p class="lead">Samma lokal i två lägen. I fredstid används den som vanlig lokal. Vid skyddsrumsdrift tillkommer utrustningen som gör den till ett skyddsrum. Modellen är en IFC-modell med objekt ur Progress in ABs BIM-bibliotek.</p>
+      <div class="mctl" role="group" aria-label="Läge">
+        <button type="button" data-mode="fred" aria-pressed="false">Fredstid</button>
+        <button type="button" data-mode="drift" aria-pressed="true">Skyddsrumsdrift</button>
+      </div>
+      <div class="mbox"><canvas id="modellcv" aria-label="3D-modell av skyddsrum i fredstid och skyddsrumsdrift"></canvas></div>
+      <div class="mchips" role="group" aria-label="Skyddsrumskomponenter">
+        <button type="button" data-focus="Luftsluss" aria-pressed="false">Luftsluss</button>
+        <button type="button" data-focus="Skyddsrumsdörr" aria-pressed="false">Skyddsrumsdörr</button>
+        <button type="button" data-focus="TC-utrymme" aria-pressed="false">TC-utrymme</button>
+        <button type="button" data-focus="Ventilationsaggregat" aria-pressed="false">Ventilationsaggregat</button>
+        <button type="button" data-focus="Reservutgång" aria-pressed="false">Reservutgång</button>
+        <button type="button" data-focus="Vattentunnor" aria-pressed="false">Vattentunnor</button>
+      </div>
+      <p class="mnote">Dra i modellen för att vrida den. Välj en komponent för att markera den.</p>
+    </div>
+  </section>
+
   <section id="tjanster">
     <div class="wrap">
       <h2>Tjänster</h2>
@@ -91,5 +112,6 @@
   </div>
 </footer>
 <script src="hero.js" defer></script>
+<script src="modell.js" defer></script>
 </body>
 </html>
