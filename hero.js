@@ -6,7 +6,7 @@ function drawLogo(ctx,img,k,cx,cy,sz,a){if(a<=0||!img.complete)return;ctx.save()
 var cv=document.getElementById('herocv');if(!cv)return;
 var ctx=cv.getContext('2d');if(getComputedStyle(cv.parentElement).position==='static')cv.parentElement.style.position='relative';cv.parentElement.style.overflow='hidden';
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-var W,H,dpr,S,CX,CY,mobile,T=40,SG=[[6.8,12.8,2.4],[33.6,37.3,3]],TR=T+SG.reduce(function(m,q){return m+(q[1]-q[0])*(q[2]-1)},0),RW,RH,K=1,OX=0,OY=0;
+var W,H,dpr,S,CX,CY,mobile,T=40,SG=[[6.8,12.8,2.4],[33.6,34.4,3],[34.4,36.8,3],[36.8,37.3,3]],TR=T+SG.reduce(function(m,q){return m+(q[1]-q[0])*(q[2]-1)},0),RW,RH,K=1,OX=0,OY=0;
 var PW=20,PD=8,DIMTXT='20 000',DIMM='20,00 m',MESH=null;
 var MX=11.5,MY=3.8,WH=2.6,INK='17,17,17',OR='232,89,12';
 var yaw,cY,sY,sinP,cosP,hs,P_;
@@ -269,13 +269,32 @@ function forradLayer(s,t){
 function loadComp(){try{fetch('hero_comp.json').then(function(r){return r.json()}).then(function(d){COMP=d;if(reduce)draw(22)}).catch(function(){})}catch(e){}}
 var LEGT={'01':'Skyddsrumsdörr','04':'Skyddsplåt, genomföring','12':'Tilluftsrör med utblås','16':'Vattenkärl 100 l','20':'Reservutgång BE 6x8','21':'TC-utrymme','24':'Ventilationsaggregat','26':'Skyddsrumsförråd','33':'Luftsluss'};
 function legendLayer(s,t){
- if(mobile||t<30.4||t>36.9)return;var g=s.g*ease((t-30.4)/.5),w=Math.min(300,W*.34),x=W-w-18,y=18,rh=17,h=26+LEGN.length*rh+8;
+ if(mobile||t<30.4||t>34.8)return;var g=s.g*ease((t-30.4)/.5)*(1-ease((t-34.2)/.5)),w=Math.min(300,W*.34),x=W-w-18,y=18,rh=17,h=26+LEGN.length*rh+8;
  ctx.save();ctx.globalAlpha=g;ctx.fillStyle='rgba(255,255,255,.97)';ctx.fillRect(x,y,w,h);ctx.strokeStyle=ink(.85);ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
  ctx.fillStyle=ink(.92);ctx.fillRect(x,y,w,20);ctx.fillStyle='#fff';ctx.font='600 9px Poppins,sans-serif';ctx.textAlign='left';ctx.fillText('KOMPONENTFÖRKLARING',x+8,y+14);ctx.textAlign='right';ctx.fillText('POS',x+w-8,y+14);
  LEGN.forEach(function(n,i){var k=cl((t-30.9-i*.38)/.35),yy=y+26+i*rh;if(k<=0)return;ctx.globalAlpha=g*k;ctx.strokeStyle=ink(.12);ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(x+8,yy+rh-3);ctx.lineTo(x+w-8,yy+rh-3);ctx.stroke();
   text(LEGT[n],x+8+(1-k)*10,yy+rh-7,10,400,.88);ctx.strokeStyle='rgb('+OR+')';ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(x+w-18,yy+rh/2-1,6.2,0,6.283);ctx.stroke();ctx.textBaseline='middle';text(n,x+w-18,yy+rh/2,6.5,700,1,'center');ctx.textBaseline='alphabetic'});
  ctx.restore()}
 function hatchRect(x,y,w,h,gap){ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.beginPath();for(var i=-h;i<w;i+=gap){ctx.moveTo(x+i,y+h);ctx.lineTo(x+i+h,y)}ctx.stroke();ctx.restore()}
+
+var DET=null;
+function detDxf(s,t,g){
+ var N=DET.length,bx=W*.46,by=8,bw=W-14-bx,bh=H-128,L=2.4/N,tt=t-34.4;
+ ctx.save();ctx.beginPath();ctx.rect(bx,by,bw,bh);ctx.clip();
+ for(var i=0;i<N;i++){var a=i*L,u=(tt-a)/L;if(u<0||u>1.05&&i<N-1)continue;var D=DET[i],al=g*cl(u/.08)*(i<N-1?1-cl((u-.92)/.08):1);if(al<=0)continue;
+  var cams=D.cams||[[D.w*.28,D.h*.5,D.w*.6,D.h],[D.w*.72,D.h*.5,D.w*.6,D.h]],full=[D.w/2,D.h/2,D.w*1.04,D.h*1.04];
+  var K=[full].concat(cams),m=Math.min(.42,.5/K.length),seg=cl((u-.34)/.6)*(K.length-1),k=Math.min(K.length-2,Math.floor(seg)),f=ease(seg-k);if(K.length<2){k=0;f=0}
+  var A=K[k],B=K[Math.min(k+1,K.length-1)],cx=lerp(A[0],B[0],f),cy=lerp(A[1],B[1],f),vw=lerp(A[2],B[2],f),vh=lerp(A[3],B[3],f),sc=Math.min(bw/vw,bh/vh),ox=bx+bw/2-cx*sc,oy=by+bh/2-cy*sc;
+  ctx.globalAlpha=al;ctx.lineJoin='round';ctx.lineCap='round';
+  var rv=cl(u/.32);
+  function X(v){return ox+v*sc}function Y(v){return oy+v*sc}
+  ctx.strokeStyle=ink(.9);ctx.lineWidth=1.1;ctx.beginPath();
+  D.p.forEach(function(p){if(p[0]/D.w>rv)return;ctx.moveTo(X(p[0]),Y(p[1]));for(var j=2;j<p.length;j+=2)ctx.lineTo(X(p[j]),Y(p[j+1]))});ctx.stroke();
+  ctx.strokeStyle=ink(.4);ctx.lineWidth=.7;ctx.beginPath();D.hh.forEach(function(p){if(p[0]/D.w>rv)return;ctx.moveTo(X(p[0]),Y(p[1]));for(var j=2;j<p.length;j+=2)ctx.lineTo(X(p[j]),Y(p[j+1]));ctx.closePath()});ctx.stroke();
+  var ta=cl((u-.28)/.2);if(ta>0){ctx.globalAlpha=al*ta;D.tx.forEach(function(q,qi){var sz=Math.max(5,q.h*1.3*sc);ctx.font=(q.ti?'600 ':'400 ')+sz+'px Poppins,sans-serif';ctx.fillStyle=q.ti?'rgb('+OR+')':ink(.85);ctx.textAlign='left';ctx.fillText(q.t,X(q.x),Y(q.y)+sz*.85)})}
+ }
+ ctx.restore()}
+function loadDet(){try{fetch('hero_detail.json').then(function(r){return r.json()}).then(function(d){if(!d||!d.length)return;DET=d;SG[2][2]=2.2*d.length;TR=T+SG.reduce(function(m,q){return m+(q[1]-q[0])*(q[2]-1)},0)}).catch(function(){})}catch(e){}}
 function detailLayer(s,t){
  if(mobile||t<33.6||t>37.3)return;var g=s.g*(1-ease((t-36.8)/.5)),lw5=Math.min(300,W*.34),tx5=W*.5+(W-18-lw5-20-W*.5)/2,k5=.56;
  var q=pr(16.5,-1.9,0),sx=tx5+(q[0]-CX)*k5,sy=H*.55+(q[1]-CY)*k5;
@@ -288,6 +307,7 @@ function detailLayer(s,t){
  function A(a,b){return cl((d-a)/(b-a))}
  ctx.lineJoin='miter';ctx.strokeStyle=ink(.9);ctx.lineWidth=1.4;
 
+ if(DET){detDxf(s,t,g);ctx.restore();return}
  var du=Math.min(W*.5/17.6,H/11),ex=W*.47+1.4*du,ey=H*.5-4.2*du,fz=Math.max(8,du*.23),fo2=cl((t-35.6)/.3);
  function lab(str,tx,ty,px,py,al,right){ctx.save();ctx.globalAlpha=g*al;ctx.strokeStyle=ink(.55);ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(tx,ty-fz*.35);ctx.lineTo(px,py);ctx.stroke();ctx.fillStyle='rgb('+OR+')';ctx.beginPath();ctx.arc(px,py,2.2,0,7);ctx.fill();text(str,tx,ty,fz,500,.85,right?'right':'left');ctx.restore()}
  function ttl(str,x,y,al){ctx.globalAlpha=g*al;text(str,x,y,Math.max(11,du*.34),700,.95);ctx.strokeStyle=ink(.9);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x,y+4);ctx.lineTo(x+str.length*du*.245,y+4);ctx.stroke();text('1:10',x,y+du*.48,Math.max(9,du*.26),400,.6)}
@@ -390,7 +410,7 @@ function draw(t){
  var cur=scene(s,t);
  planLayer(s,t);dimLayer(s);if(e5>0)ctx.restore();
  pointsLayer(s);callout(s,cur);docLayer(s,t);forradLayer(s,t);legendLayer(s,t);detailLayer(s,t);titleblock(s);ctx.globalAlpha=1;drawLogo(ctx,LG,'PIS',mobile?W/2:W*.745,H*.5,Math.min(H*.5,W*.28),s.gl)}
-var LG=mkImg('PIS');loadMesh();loadComp();
+var LG=mkImg('PIS');loadMesh();loadComp();loadDet();
 var raf,t0=null,run=false;
 function loop(ts){if(!run)return;if(t0===null)t0=ts;draw((ts-t0)/1000);raf=requestAnimationFrame(loop)}
 function start(){if(run||reduce)return;run=true;t0=null;raf=requestAnimationFrame(loop)}
