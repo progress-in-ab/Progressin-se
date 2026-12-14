@@ -171,21 +171,30 @@ function callout(s,cur){
  e.p.forEach(function(r,i){var y=py+38+(i+1)*17-2;ctx.strokeStyle=ink(.12);ctx.beginPath();ctx.moveTo(px+8,y-12);ctx.lineTo(px+pw-8,y-12);ctx.stroke();text(r[0],px+8,y,9,400,.55);text(r[1],px+pw-8,y,9,500,.85,'right')});
  ctx.restore()}
 function titleblock(s){
- if(mobile)return;var w=190,h=78,x=W-w-18,y=H-h-14,g=s.g;ctx.save();ctx.globalAlpha=g;ctx.fillStyle='rgba(255,255,255,.96)';ctx.fillRect(x,y,w,h);ctx.strokeStyle=ink(.85);ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
+ if(mobile)return;var w=218,h=78,x=W-w-18,y=H-h-14,g=s.g;ctx.save();ctx.globalAlpha=g;ctx.fillStyle='rgba(255,255,255,.96)';ctx.fillRect(x,y,w,h);ctx.strokeStyle=ink(.85);ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
  var rows=['01  INMÄTNING · PUNKTMOLN','02  IFC-MODELL (BIM)','03  ORDNINGSTÄLLANDE RITNING','04  ARBETSBESKRIVNING'];
  rows.forEach(function(r,i){var yy=y+4+i*14,on=s.stage===i+1;ctx.fillStyle=ink(on?.92:.12);ctx.fillRect(x+8,yy+3,6,6);text(r,x+20,yy+10,9,on?600:400,on?.95:.5)});
  ctx.strokeStyle=ink(.2);ctx.beginPath();ctx.moveTo(x,y+h-14);ctx.lineTo(x+w,y+h-14);ctx.stroke();text('GENERISKT EXEMPEL · P.I. AB',x+8,y+h-4,7.5,500,.55);ctx.restore()}
 function card(al,g,title,sub,items,tt,t,mode){
- if(al<.01)return;var w=S*11,h=S*14.5,x=CX-w/2,y=CY-h/2,pad=w*.09,fs=Math.max(5,w*.05);
+ if(al<.01)return;var w=S*11.4,h=S*17.4,x=CX-w/2-S*1.4,y=CY-h/2,pad=w*.08,fs=w*.042,ix=x+pad,iw=w-2*pad;
  ctx.save();ctx.globalAlpha=al*g;ctx.fillStyle='rgba(0,0,0,.07)';ctx.fillRect(x+4,y+5,w,h);ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);ctx.strokeStyle=ink(.85);ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
- text(title,x+pad,y+pad+fs,fs*1.25,700,.95);text(sub,x+pad,y+pad+fs*2.7,fs*.8,400,.55);
- ctx.strokeStyle=ink(.4);ctx.beginPath();ctx.moveTo(x+pad,y+pad+fs*3.5);ctx.lineTo(x+w-pad,y+pad+fs*3.5);ctx.stroke();
- items.forEach(function(r,i){var yy=y+pad+fs*5.6+i*fs*2.5,t0=tt+i*.5,k=cl((t-t0)/.5),c=cl((t-t0-.4)/.4);
-  if(mode==1){ctx.strokeStyle=ink(.8);ctx.lineWidth=1;ctx.strokeRect(x+pad,yy-fs*.9,fs*.95,fs*.95);
-   if(c>0){ctx.strokeStyle='rgb('+OR+')';ctx.lineWidth=1.5;ctx.beginPath();var bx=x+pad+fs*.12,by=yy-fs*.4;ctx.moveTo(bx,by);ctx.lineTo(bx+fs*.3*Math.min(1,c*2.5),by+fs*.35*Math.min(1,c*2.5));if(c>.4){var q=(c-.4)/.6;ctx.lineTo(bx+fs*.3+fs*.55*q,by+fs*.35-fs*.8*q)}ctx.stroke()}
-   ctx.save();ctx.beginPath();ctx.rect(x+pad+fs*1.5,yy-fs*1.3,(w-2*pad-fs*1.5)*k,fs*1.8);ctx.clip();text(r[0],x+pad+fs*1.5,yy,fs*.85,400,.85);ctx.restore()}
-  else{ctx.strokeStyle=ink(.2);ctx.beginPath();ctx.moveTo(x+pad,yy+fs*.7);ctx.lineTo(x+w-pad,yy+fs*.7);ctx.stroke();
-   ctx.save();ctx.globalAlpha=al*g*k;text(r[1],x+pad,yy,fs*.85,700,.9);text(r[0],x+pad+fs*3,yy,fs*.85,400,.85);ctx.restore()}});
+ var hy=y+pad;text('PROGRESS IN',ix,hy+fs,fs*1.1,700,.95);text('P.I. AB',ix,hy+fs*2.2,fs*.7,400,.55);
+ text('Sida 1 (1)',x+w-pad,hy+fs,fs*.65,400,.5,'right');
+ ctx.strokeStyle=ink(.85);ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(ix,hy+fs*3);ctx.lineTo(ix+iw,hy+fs*3);ctx.stroke();
+ text(title,ix,hy+fs*5,fs*1.35,700,.95);text(sub,ix,hy+fs*6.3,fs*.78,400,.55);
+ var gy=hy+fs*7.3,rh=fs*2.5,cw=iw/2;ctx.strokeStyle=ink(.45);ctx.lineWidth=.8;ctx.strokeRect(ix,gy,iw,rh*2);ctx.beginPath();ctx.moveTo(ix+cw,gy);ctx.lineTo(ix+cw,gy+rh*2);ctx.moveTo(ix,gy+rh);ctx.lineTo(ix+iw,gy+rh);ctx.stroke();
+ [['OBJEKT','Skyddsrum, exempel'],['HANDLING','Iordningställande'],['DATUM','2026-12-14'],['REVIDERING','A']].forEach(function(r,i){var cx=ix+(i%2)*cw+fs*.5,cy=gy+Math.floor(i/2)*rh;text(r[0],cx,cy+fs*.9,fs*.5,500,.5);text(r[1],cx,cy+fs*1.95,fs*.72,600,.9)});
+ var ry=gy+rh*2+fs*2.6;text(mode==1?'1  ÅTGÄRDER':'1  FÖRTECKNING',ix,ry,fs*.85,700,.95);
+ ctx.strokeStyle=ink(.3);ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(ix,ry+fs*.55);ctx.lineTo(ix+iw,ry+fs*.55);ctx.stroke();
+ items.forEach(function(r,i){var yy=ry+fs*2.7+i*fs*2.1,t0=tt+i*.5,k=cl((t-t0)/.5),c=cl((t-t0-.4)/.4);
+  text('1.'+(i+1),ix,yy,fs*.72,500,.55);
+  if(mode==1){var bx0=ix+fs*2.4;ctx.strokeStyle=ink(.8);ctx.lineWidth=1;ctx.strokeRect(bx0,yy-fs*.85,fs*.9,fs*.9);
+   if(c>0){ctx.strokeStyle='rgb('+OR+')';ctx.lineWidth=1.5;ctx.beginPath();var bx=bx0+fs*.12,by=yy-fs*.4;ctx.moveTo(bx,by);ctx.lineTo(bx+fs*.3*Math.min(1,c*2.5),by+fs*.35*Math.min(1,c*2.5));if(c>.4){var q=(c-.4)/.6;ctx.lineTo(bx+fs*.3+fs*.55*q,by+fs*.35-fs*.8*q)}ctx.stroke()}
+   ctx.save();ctx.beginPath();ctx.rect(bx0+fs*1.5,yy-fs*1.3,(iw-fs*4)*k,fs*1.8);ctx.clip();text(r[0],bx0+fs*1.5,yy,fs*.82,400,.88);ctx.restore()}
+  else{ctx.strokeStyle=ink(.15);ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(ix,yy+fs*.7);ctx.lineTo(ix+iw,yy+fs*.7);ctx.stroke();
+   ctx.save();ctx.globalAlpha=al*g*k;text(r[0],ix+fs*2.4,yy,fs*.82,400,.88);text(r[1],ix+iw,yy,fs*.82,700,.9,'right');ctx.restore()}});
+ var fy=y+h-pad;ctx.strokeStyle=ink(.5);ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(ix,fy-fs*2.4);ctx.lineTo(ix+fs*8,fy-fs*2.4);ctx.stroke();
+ text('Johan Sörbrand · SRG 2044',ix,fy-fs*1.1,fs*.62,500,.7);
  ctx.restore()}
 function docLayer(s,t){
  card(s.doc1||0,s.g,'ARBETSBESKRIVNING','Iordningställande av skyddsrum · exempel',[['Inventering av utrustning'],['Stötvågsventil, fläkt och filter'],['TC-utrymme och vattentunnor'],['Luftsluss och skyddsdörrar'],['Reservutgång och tätning'],['Övertrycksmätare och slutkontroll']],20.6,t,1);
