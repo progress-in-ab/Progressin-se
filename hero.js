@@ -6,7 +6,8 @@ function drawLogo(ctx,img,k,cx,cy,sz,a){if(a<=0||!img.complete)return;ctx.save()
 var cv=document.getElementById('herocv');if(!cv)return;
 var ctx=cv.getContext('2d');if(getComputedStyle(cv.parentElement).position==='static')cv.parentElement.style.position='relative';cv.parentElement.style.overflow='hidden';
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-var W,H,dpr,S,CX,CY,mobile,T=40,SG=[[6.8,12.8,2.4],[33.6,34.4,3],[34.4,36.8,3],[36.8,37.3,3]],TR=T+SG.reduce(function(m,q){return m+(q[1]-q[0])*(q[2]-1)},0),RW,RH,K=1,OX=0,OY=0;
+var PARK=true;
+var W,H,dpr,S,CX,CY,mobile,T=PARK?32.5:40,SG=PARK?[[6.8,12.8,2.4]]:[[6.8,12.8,2.4],[33.6,34.4,3],[34.4,36.8,3],[36.8,37.3,3]],TR=T+SG.reduce(function(m,q){return m+(q[1]-q[0])*(q[2]-1)},0),RW,RH,K=1,OX=0,OY=0;
 var PW=20,PD=8,DIMTXT='20 000',DIMM='20,00 m',MESH=null;
 var MX=11.5,MY=3.8,WH=2.6,INK='17,17,17',OR='232,89,12';
 var yaw,cY,sY,sinP,cosP,hs,P_;
@@ -296,7 +297,7 @@ function detDxf(s,t,g){
  var N=DET.length,bx=W*.46,by=8,bw=W-14-bx,bh=H-128,M=N+(SETS&&SETS.length?1:0),L=2.4/M,tt=t-34.4,ci=Math.min(M-1,Math.floor(tt/L)),uc=tt/L-ci;
  ctx.save();ctx.beginPath();ctx.rect(bx,by,bw,bh);ctx.clip();
  // ritningsark med detaljer som landar
- if(ci<N||uc<.16){
+ if(tt>=0&&(ci<N||uc<.16)){
   var off=ci>=N?-ease(uc/.16)*bw*1.05:0,aw=Math.min(bw*.98,bh*.98*1.5),ah=aw/1.5,ax=bx+(bw-aw)/2+off,ay=by+(bh-ah)/2,fa=g*(ci==0?cl(uc/.12):1);
   ctx.globalAlpha=fa;ctx.fillStyle='#fff';ctx.fillRect(ax,ay,aw,ah);ctx.save();ctx.beginPath();ctx.rect(ax,ay,aw,ah);ctx.clip();ctx.globalAlpha=fa;grid(1);ctx.restore();
   var m=aw*.02,tw=aw*.17,tx0=ax+aw-m-tw,th=ah*.3;ctx.globalAlpha=fa;ctx.strokeStyle=ink(.85);ctx.lineWidth=1;ctx.strokeRect(ax,ay,aw,ah);ctx.strokeRect(ax+m,ay+m,aw-2*m,ah-2*m);ctx.strokeRect(tx0,ay+ah-m-th,tw,th);
@@ -315,11 +316,11 @@ function loadDet(){try{fetch('hero_detail.json').then(function(r){return r.json(
 function detailLayer(s,t){
  if(mobile||t<33.6||t>37.3)return;var g=s.g*(1-ease((t-36.8)/.5)),lw5=Math.min(300,W*.34),tx5=W*.5+(W-18-lw5-20-W*.5)/2,k5=.56;
  var q=pr(16.5,-1.9,0),sx=tx5+(q[0]-CX)*k5,sy=H*.55+(q[1]-CY)*k5;
- var z=ease((t-33.8)/1),R=lerp(9,Math.hypot(W,H),z);
+ var z=ease((t-33.8)/.5),R=lerp(9,Math.hypot(W,H),z);
  ctx.save();ctx.globalAlpha=g;
  // markering runt tagg 20
  if(z<.5){ctx.globalAlpha=g*(1-z*2);ctx.strokeStyle='rgb('+OR+')';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(sx,sy,R+4,0,6.283);ctx.stroke()}
- ctx.beginPath();ctx.arc(sx,sy,R,0,6.283);ctx.clip();ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);grid(1);
+ ctx.globalAlpha=g*z;ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);grid(z);ctx.globalAlpha=g;
  var u=Math.min(W/17,H/12.2),ox=W*.5+(W*.5-18)*.36,oy=H*.17,d=cl((t-34.4)/1.8);
  function A(a,b){return cl((d-a)/(b-a))}
  ctx.lineJoin='miter';ctx.strokeStyle=ink(.9);ctx.lineWidth=1.4;
@@ -421,14 +422,14 @@ function meshScene(s,t,cur){
 function loadMesh(){try{fetch('hero_model.json').then(function(r){return r.json()}).then(function(d){meshInit(d);if(reduce)draw(22)}).catch(function(){})}catch(e){}}
 function wp(t){var sh=0;for(var i=0;i<SG.length;i++){var a=SG[i][0],b=SG[i][1],f=SG[i][2],ra=a+sh,rb=ra+(b-a)*f;if(t<ra)return t-sh;if(t<rb)return a+(t-ra)/f;sh+=(b-a)*(f-1)}return t-sh}
 function draw(t){
- t=((t%TR)+TR)%TR;t=wp(t);var s=state(t);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
+ t=((t%TR)+TR)%TR;t=wp(t);var pk=1;if(PARK){pk=1-ease((t-29.5)/.6);if(t>=30.1)t+=7.5}var s=state(t);if(PARK){s.g*=pk}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
  sinP=Math.sin(s.p);cosP=Math.cos(s.p);hs=s.hs;yaw=s.yaw;cY=Math.cos(yaw);sY=Math.sin(yaw);
  var e5=mobile?0:(s.p5||0);if(e5>0){ctx.save();var lw5=Math.min(300,W*.34),tx5=W*.5+(W-18-lw5-20-W*.5)/2,k5=lerp(1,.56,e5),cx5=lerp(CX,tx5,e5),cy5=lerp(CY,H*.55,e5);ctx.translate(cx5,cy5);ctx.scale(k5,k5);ctx.translate(-CX,-CY)}
  var e2=0;
  var cur=scene(s,t);
  planLayer(s,t);dimLayer(s);if(e2>0)ctx.restore();if(e5>0)ctx.restore();
  pointsLayer(s);calloutX(s);docLayer(s,t);forradLayer(s,t);legendLayer(s,t);detailLayer(s,t);titleblock(s);ctx.globalAlpha=1;drawLogo(ctx,LG,'PIS',mobile?W/2:W*.745,H*.5,Math.min(H*.5,W*.28),s.gl)}
-var LG=mkImg('PIS');loadMesh();loadComp();loadDet();
+var LG=mkImg('PIS');loadMesh();loadComp();if(!PARK)loadDet();
 var raf,t0=null,run=false;
 function loop(ts){if(!run)return;if(t0===null)t0=ts;draw((ts-t0)/1000);raf=requestAnimationFrame(loop)}
 function start(){if(run||reduce)return;run=true;t0=null;raf=requestAnimationFrame(loop)}
