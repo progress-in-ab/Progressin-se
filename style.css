@@ -129,3 +129,14 @@ nav a[href="index.html"]{display:inline-block;margin-left:0;font-size:15px;font-
 .herobg.tall .hero p{max-width:34ch}
 @media(max-width:700px){.herobg.tall .hero{min-height:150px}}
 
+.partners{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:28px 56px}
+.partners li{display:flex;align-items:center;height:52px}
+.partners img{height:100%;width:auto;max-width:190px;object-fit:contain;opacity:.78}
+.partners li.txt{font-weight:700;letter-spacing:.06em;font-size:22px;text-transform:uppercase;opacity:.78}
+@media(max-width:700px){.partners{gap:22px 32px}.partners li{height:40px}.partners img{max-width:140px}}
+.refs li{display:flex;gap:24px;align-items:flex-start}
+.refs li>div{flex:1}
+.refs .rl{width:140px;height:56px;object-fit:contain;object-position:left center;filter:grayscale(1);flex:none}
+.refs li:not(:has(.rl))>div{margin-left:164px}
+@media(max-width:700px){.refs li{gap:14px}.refs .rl{width:84px;height:44px}.refs li:not(:has(.rl))>div{margin-left:98px}}
+.refs{grid-template-columns:1fr}.refs li:not(:has(.rl))>div{margin-left:164px}

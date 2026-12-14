@@ -172,33 +172,46 @@ function callout(s,cur){
  ctx.restore()}
 function titleblock(s){
  if(mobile)return;var w=218,h=78,x=W-w-18,y=H-h-14,g=s.g;ctx.save();ctx.globalAlpha=g;ctx.fillStyle='rgba(255,255,255,.96)';ctx.fillRect(x,y,w,h);ctx.strokeStyle=ink(.85);ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
- var rows=['01  INMÄTNING · PUNKTMOLN','02  IFC-MODELL (BIM)','03  ORDNINGSTÄLLANDE RITNING','04  ARBETSBESKRIVNING'];
+ var rows=['01  INMÄTNING · PUNKTMOLN','02  IFC-MODELL (BIM)','03  ORDNINGSTÄLLANDE RITNING','04  SKYDDSRUMSYTTRANDE'];
  rows.forEach(function(r,i){var yy=y+4+i*14,on=s.stage===i+1;ctx.fillStyle=ink(on?.92:.12);ctx.fillRect(x+8,yy+3,6,6);text(r,x+20,yy+10,9,on?600:400,on?.95:.5)});
  ctx.strokeStyle=ink(.2);ctx.beginPath();ctx.moveTo(x,y+h-14);ctx.lineTo(x+w,y+h-14);ctx.stroke();text('GENERISKT EXEMPEL · P.I. AB',x+8,y+h-4,7.5,500,.55);ctx.restore()}
-function card(al,g,title,sub,items,tt,t,mode){
- if(al<.01)return;var w=S*11.4,h=S*17.4,x=CX-w/2-S*1.4,y=CY-h/2,pad=w*.08,fs=w*.042,ix=x+pad,iw=w-2*pad;
- ctx.save();ctx.globalAlpha=al*g;ctx.fillStyle='rgba(0,0,0,.07)';ctx.fillRect(x+4,y+5,w,h);ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);ctx.strokeStyle=ink(.85);ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
- var hy=y+pad;text('PROGRESS IN',ix,hy+fs,fs*1.1,700,.95);text('P.I. AB',ix,hy+fs*2.2,fs*.7,400,.55);
- text('Sida 1 (1)',x+w-pad,hy+fs,fs*.65,400,.5,'right');
- ctx.strokeStyle=ink(.85);ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(ix,hy+fs*3);ctx.lineTo(ix+iw,hy+fs*3);ctx.stroke();
- text(title,ix,hy+fs*5,fs*1.35,700,.95);text(sub,ix,hy+fs*6.3,fs*.78,400,.55);
- var gy=hy+fs*7.3,rh=fs*2.5,cw=iw/2;ctx.strokeStyle=ink(.45);ctx.lineWidth=.8;ctx.strokeRect(ix,gy,iw,rh*2);ctx.beginPath();ctx.moveTo(ix+cw,gy);ctx.lineTo(ix+cw,gy+rh*2);ctx.moveTo(ix,gy+rh);ctx.lineTo(ix+iw,gy+rh);ctx.stroke();
- [['OBJEKT','Skyddsrum, exempel'],['HANDLING','Iordningställande'],['DATUM','2026-12-14'],['REVIDERING','A']].forEach(function(r,i){var cx=ix+(i%2)*cw+fs*.5,cy=gy+Math.floor(i/2)*rh;text(r[0],cx,cy+fs*.9,fs*.5,500,.5);text(r[1],cx,cy+fs*1.95,fs*.72,600,.9)});
- var ry=gy+rh*2+fs*2.6;text(mode==1?'1  ÅTGÄRDER':'1  FÖRTECKNING',ix,ry,fs*.85,700,.95);
- ctx.strokeStyle=ink(.3);ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(ix,ry+fs*.55);ctx.lineTo(ix+iw,ry+fs*.55);ctx.stroke();
- items.forEach(function(r,i){var yy=ry+fs*2.7+i*fs*2.1,t0=tt+i*.5,k=cl((t-t0)/.5),c=cl((t-t0-.4)/.4);
-  text('1.'+(i+1),ix,yy,fs*.72,500,.55);
-  if(mode==1){var bx0=ix+fs*2.4;ctx.strokeStyle=ink(.8);ctx.lineWidth=1;ctx.strokeRect(bx0,yy-fs*.85,fs*.9,fs*.9);
-   if(c>0){ctx.strokeStyle='rgb('+OR+')';ctx.lineWidth=1.5;ctx.beginPath();var bx=bx0+fs*.12,by=yy-fs*.4;ctx.moveTo(bx,by);ctx.lineTo(bx+fs*.3*Math.min(1,c*2.5),by+fs*.35*Math.min(1,c*2.5));if(c>.4){var q=(c-.4)/.6;ctx.lineTo(bx+fs*.3+fs*.55*q,by+fs*.35-fs*.8*q)}ctx.stroke()}
-   ctx.save();ctx.beginPath();ctx.rect(bx0+fs*1.5,yy-fs*1.3,(iw-fs*4)*k,fs*1.8);ctx.clip();text(r[0],bx0+fs*1.5,yy,fs*.82,400,.88);ctx.restore()}
-  else{ctx.strokeStyle=ink(.15);ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(ix,yy+fs*.7);ctx.lineTo(ix+iw,yy+fs*.7);ctx.stroke();
-   ctx.save();ctx.globalAlpha=al*g*k;text(r[0],ix+fs*2.4,yy,fs*.82,400,.88);text(r[1],ix+iw,yy,fs*.82,700,.9,'right');ctx.restore()}});
- var fy=y+h-pad;ctx.strokeStyle=ink(.5);ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(ix,fy-fs*2.4);ctx.lineTo(ix+fs*8,fy-fs*2.4);ctx.stroke();
- text('Johan Sörbrand · SRG 2044',ix,fy-fs*1.1,fs*.62,500,.7);
+function tm(str,sz,w){ctx.font=(w||400)+' '+sz+'px Poppins,sans-serif';return ctx.measureText(str).width}
+function docFrame(al,g,fs,x,y,w,h,pad,page){
+ ctx.fillStyle='rgba(0,0,0,.07)';ctx.fillRect(x+4,y+5,w,h);ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);ctx.strokeStyle=ink(.85);ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
+ var ix=x+pad,iw=w-2*pad;text('Skyddsrumsyttrande',ix,y+pad*.8+fs*.5,fs*.62,700,.95);text('Sida '+page+' av 2',x+w-pad,y+pad*.8+fs*.5,fs*.62,400,.7,'right');
+ var fy=y+h-pad*.8;ctx.strokeStyle=ink(.85);ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(ix,fy-fs*4.4);ctx.lineTo(ix+iw,fy-fs*4.4);ctx.moveTo(ix,fy+fs*.3);ctx.lineTo(ix+iw,fy+fs*.3);ctx.stroke();
+ text('J O H A N   S Ö R B R A N D',x+w/2,fy-fs*2.9,fs*.7,600,.9,'center');text('SKYDDSRUMSSAKKUNNIG · SRG 2044',x+w/2,fy-fs*1.7,fs*.45,400,.6,'center');text('PROGRESS IN SKYDDSRUM',x+w/2,fy-fs*.7,fs*.45,400,.6,'center')}
+function rev(k,x,y,wd,fn){ctx.save();ctx.beginPath();ctx.rect(x-2,y-60,wd*k+4,90);ctx.clip();fn();ctx.restore()}
+function yttrande(s,t){
+ var al=s.doc1||0;if(al<.01)return;var g=s.g,w=S*11.4,h=S*17.4,x=CX-w/2-S*1.4,y=CY-h/2,pad=w*.08,fs=w*.042,ix=x+pad,iw=w-2*pad;
+ ctx.save();ctx.globalAlpha=al*g;docFrame(al,g,fs,x,y,w,h,pad,1);
+ var y0=y+pad+fs*3.4;
+ text('Bilaga 1 gällande åtgärder, skyddsrum ',ix,y0,fs*.78,700,.95);var tw=tm('Bilaga 1 gällande åtgärder, skyddsrum ',fs*.78,700);text('123456-7',ix+tw,y0,fs*.78,700,1);
+ ctx.fillStyle='rgb('+OR+')';ctx.globalAlpha=al*g;
+ var secs=[{n:'01.1',t:'Skyddsrumsfunktion',y:y0+fs*3.2,t0:20.4,L:[['Anmärkning 01a-1:','Ej klart inom två dygn.'],['Åtgärd:','Ovidkommande inredning tas bort så att'],['','iordningställandetiden klaras.'],['T','Typlösning: T01-101']]},
+  {n:'12.1',t:'Skyddsrumsstomme',y:y0+fs*13.8,t0:22.3,L:[['Anmärkning:','Kanal genom taket saknar tätning.'],['Åtgärd:','Genomföringen tätas och öppningen'],['','igenlagas så att taket blir tätt.'],['T','Typlösning: T12-102']]}];
+ secs.forEach(function(sc,si){var k0=cl((t-sc.t0)/.5);
+  text(sc.n+' '+sc.t,ix+fs*2.6,sc.y,fs*.8,700,.95*k0);
+  ctx.strokeStyle=ink(.85*k0);ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(ix,sc.y+fs*.5);ctx.lineTo(ix+iw,sc.y+fs*.5);ctx.stroke();
+  sc.L.forEach(function(l,i){var yy=sc.y+fs*2.3+i*fs*1.5+(l[0]==='T'?fs*.5:0),k=cl((t-sc.t0-.5-i*.45)/.5);if(k<=0)return;
+   rev(k,ix,yy,iw,function(){if(l[0]==='T'){text(l[1],ix,yy,fs*.68,400,.5)}else{var bw=l[0]?tm(l[0]+' ',fs*.7,700):0;if(l[0])text(l[0],ix,yy,fs*.7,700,.95);text(l[1],ix+bw,yy,fs*.7,400,.88)}})})});
+ ctx.restore();
+ // taggar från planen glider till punktnumren
+ var tg=[{n:'01',t0:19.6,sx:CX-S*4.2,sy:CY+S*1.6,ty:secs[0].y,t1:20.6},{n:'12',t0:20.9,sx:CX+S*1.5,sy:CY-S*2.2,ty:secs[1].y,t1:22.2}];
+ tg.forEach(function(q){var a=ease((t-q.t0)/(q.t1-q.t0));if(t<q.t0-.4)return;var px=lerp(q.sx,ix+fs*1.1,a),py=lerp(q.sy,q.ty-fs*.3,a),r=lerp(S*.45,fs*.9,a);
+  ctx.save();ctx.globalAlpha=g*Math.min(1,ease((t-q.t0+.4)/.4));ctx.fillStyle='#fff';ctx.strokeStyle='rgb('+OR+')';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(px,py,r,0,7);ctx.fill();ctx.stroke();
+  text(q.n,px,py+r*.35,r*.95,700,.9,'center');ctx.restore()})}
+function utrustning(s,t){
+ var al=s.doc2||0;if(al<.01)return;var g=s.g,w=S*11.4,h=S*17.4,x=CX-w/2-S*1.4,y=CY-h/2,pad=w*.08,fs=w*.042,ix=x+pad,iw=w-2*pad;
+ ctx.save();ctx.globalAlpha=al*g;docFrame(al,g,fs,x,y,w,h,pad,2);
+ var y0=y+pad+fs*3.4;text('Utrustning – grundutrustning i skyddsrumsförråd',ix,y0,fs*.78,700,.95);
+ text('Sammanställning av lös grundutrustning, exempel',ix,y0+fs*1.5,fs*.58,400,.55);
+ var hy=y0+fs*3.4;text('Utrustning',ix,hy,fs*.66,700,.9);text('Antal',ix+iw,hy,fs*.66,700,.9,'right');ctx.strokeStyle=ink(.85);ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(ix,hy+fs*.5);ctx.lineTo(ix+iw,hy+fs*.5);ctx.stroke();
+ var R=[['G','Ventilation/filter'],['Skyddsfilter FAG','2 st'],['Vev för manuell drift av aggregat','2 st'],['G','Övertrycksmätare'],['Övertrycksmätare inkl. slang och vätska','1 st'],['G','Toalettutrymme (TC) och vatten'],['Toalettkärl med lock och sittring','12 st'],['Vattenkärl, total volym 1 200 liter','12 st'],['G','Grundverktyg'],['Brytspett (ca 1,5 m)','1 st'],['Kofot (ca 750 mm)','1 st']];
+ R.forEach(function(r,i){var yy=hy+fs*2.1+i*fs*1.62,k=cl((t-25-.3-i*.28)/.4);if(k<=0)return;ctx.save();ctx.globalAlpha=al*g*k;
+  if(r[0]==='G'){text(r[1],ix,yy,fs*.66,700,.95)}else{text(r[0],ix+fs*.7,yy,fs*.66,400,.88);text(r[1],ix+iw,yy,fs*.66,500,.88,'right');ctx.strokeStyle=ink(.12);ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(ix,yy+fs*.55);ctx.lineTo(ix+iw,yy+fs*.55);ctx.stroke()}ctx.restore()});
  ctx.restore()}
-function docLayer(s,t){
- card(s.doc1||0,s.g,'ARBETSBESKRIVNING','Iordningställande av skyddsrum · exempel',[['Inventering av utrustning'],['Stötvågsventil, fläkt och filter'],['TC-utrymme och vattentunnor'],['Luftsluss och skyddsdörrar'],['Reservutgång och tätning'],['Övertrycksmätare och slutkontroll']],20.6,t,1);
- card(s.doc2||0,s.g,'UTRUSTNINGSLISTA','Skyddsrumsförråd · exempel',[['Vattentunnor med lock','12 st'],['Toalettkärl med lock','24 st'],['Brytspett','1 st'],['Spade','1 st'],['Verktygslåda','1 st'],['Nyckelsats','1 st']],25,t,2)}
+function docLayer(s,t){yttrande(s,t);utrustning(s,t)}
 function draw(t){
  t=((t%T)+T)%T;var s=state(t);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
  sinP=Math.sin(s.p);cosP=Math.cos(s.p);hs=s.hs;yaw=s.yaw;cY=Math.cos(yaw);sY=Math.sin(yaw);
