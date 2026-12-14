@@ -387,6 +387,7 @@ function meshInit(d){
  // callout-lista
  var P=meshProps(),order=['Luftsluss','Skyddsrumsdörr','Pelare0','Stötvågsventil','Ventilationsaggregat','Filter','Tilluft','Övertrycksmätare','TC-utrymme','Vattentunnor','Reservutgång','Genomföring'],cyc=[];
  order.forEach(function(k){var m=P[k];if(!m)return;var best=null,sx=0,sy=0,sz=0,c=0;MP.forEach(function(p){if(m[3].indexOf(p.n)>=0){sx+=p.cx;sy+=p.cy;sz+=p.cz;c++}});if(!c)return;sx/=c;sy/=c;sz/=c;var bd=1e9;MP.forEach(function(p){if(m[3].indexOf(p.n)>=0){var dd=Math.hypot(p.cx-sx,p.cy-sy);if(dd<bd){bd=dd;best=p}}});
+  if(k==='Reservutgång'){var mx=-1e9;MP.forEach(function(p){if(m[3].indexOf(p.n)>=0&&p.cx>mx){mx=p.cx;best=p}})}
   cyc.push({t:m[0],n:m[1],p:m[2],a:[best.cx,best.cy,best.cz+.1],cats:m[3],key:k})});
  var KEEP=['Skyddsrumsdörr','Luftsluss','Stötvågsventil','Vattentunnor','TC-utrymme','Reservutgång'];cycle=KEEP.map(function(k){return cyc.filter(function(c){return c.key===k})[0]}).filter(Boolean);
  // punktmoln från ytorna
