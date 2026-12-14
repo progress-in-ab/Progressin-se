@@ -180,9 +180,9 @@ function callout(s,cur,pg){
  ctx.restore()}
 function titleblock(s){
  if(mobile)return;var w=218,h=78,x=W-w-18,y=H-h-14,g=s.g;ctx.save();ctx.globalAlpha=g;ctx.fillStyle='rgba(255,255,255,.96)';ctx.fillRect(x,y,w,h);ctx.strokeStyle=ink(.85);ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
- var rows=['01  INMÄTNING · PUNKTMOLN','02  PIS BIM-MODELL','03  ORDNINGSTÄLLANDE RITNING','04  YTTRANDE OCH INVENTERING'];
+ var rows=['01  INMÄTNING · PUNKTMOLN','02  BIM 3D-MODELL','03  ORDNINGSTÄLLANDE RITNING','04  YTTRANDE OCH INVENTERING'];
  rows.forEach(function(r,i){var yy=y+4+i*14,on=s.stage===i+1;ctx.fillStyle=ink(on?.92:.12);ctx.fillRect(x+8,yy+3,6,6);text(r,x+20,yy+10,9,on?600:400,on?.95:.5)});
- ctx.strokeStyle=ink(.2);ctx.beginPath();ctx.moveTo(x,y+h-14);ctx.lineTo(x+w,y+h-14);ctx.stroke();text('EXEMPEL · P.I. AB',x+8,y+h-4,7.5,500,.55);ctx.restore()}
+ ctx.strokeStyle=ink(.2);ctx.beginPath();ctx.moveTo(x,y+h-14);ctx.lineTo(x+w,y+h-14);ctx.stroke();text('ILLUSTRATIVT EXEMPEL',x+8,y+h-4,7.5,500,.55);ctx.restore()}
 function tm(str,sz,w){ctx.font=(w||400)+' '+sz+'px Poppins,sans-serif';return ctx.measureText(str).width}
 function docFrame(al,g,fs,x,y,w,h,pad,page){
  ctx.fillStyle='rgba(0,0,0,.07)';ctx.fillRect(x+4,y+5,w,h);ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);ctx.strokeStyle=ink(.85);ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
