@@ -105,9 +105,10 @@ function text(s,x,y,sz,w,al,al_){ctx.font=(w||400)+' '+sz+'px Poppins,sans-serif
 function bubble(x,y,r,lab,a){ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();ctx.strokeStyle=ink(.85);ctx.lineWidth=1;ctx.stroke();ctx.textBaseline='middle';text(lab,x,y+.5,r*1.1,500,.9,'center');ctx.textBaseline='alphabetic';ctx.restore()}
 function symbol(x,y,lab,a,sc,hi){ctx.save();ctx.globalAlpha=a;var r=8.5*sc,oc='rgb('+OR+')';ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();ctx.strokeStyle=hi?oc:ink(.85);ctx.lineWidth=hi?1.8:1;ctx.stroke();ctx.beginPath();ctx.moveTo(x-r-4,y);ctx.lineTo(x+r+4,y);ctx.moveTo(x,y-r-4);ctx.lineTo(x,y+r+4);ctx.stroke();ctx.fillStyle=hi?'#fde4d2':'#fff';ctx.beginPath();ctx.arc(x,y,r-1,0,6.283);ctx.fill();ctx.textBaseline='middle';text(lab,x,y+.5,7*sc,hi?700:500,1,'center');ctx.textBaseline='alphabetic';ctx.restore()}
 function line3(a,b,al,col,lw){var p=pr(a[0],a[1],a[2]),q=pr(b[0],b[1],b[2]);ctx.strokeStyle=col||ink(al);ctx.lineWidth=lw||1;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()}
+function grid(a){var st=Math.max(16,Math.round(H/17));ctx.save();ctx.globalAlpha=ctx.globalAlpha*a;ctx.strokeStyle='rgba(110,165,190,.3)';ctx.lineWidth=.7;ctx.beginPath();for(var x=.5;x<W;x+=st){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(var y=.5;y<H;y+=st){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();ctx.restore()}
 function planLayer(s,t){
  var a=s.planA*s.g;if(a<.01)return;var d=s.drawT;
- ctx.save();ctx.globalAlpha=a;
+ ctx.save();ctx.globalAlpha=a;grid(1);
  // axlar
  var pa=ease(d/1.6);
  ctx.setLineDash([16,3,2,3]);ctx.lineWidth=.8;ctx.strokeStyle=ink(.55);
@@ -126,7 +127,9 @@ function scene(s,t){
  sinP=Math.sin(s.p);cosP=Math.cos(s.p);hs=s.hs;yaw=s.yaw;cY=Math.cos(yaw);sY=Math.sin(yaw);
  var g=s.g,ga=s.ga*g;ctx.globalAlpha=1;
  var d=s.drawT,hl=null;
- var cur=-1;if(t>=6.8&&t<12.8)cur=Math.floor((t-6.8)/.42)%cycle.length;
+ var cur=-1,n0=cycle.length;CF={a:-1,b:-1,f:1};
+ if(t>=6.8&&t<12.8){var q=(t-6.8)/.52,fl=Math.floor(q);cur=fl%n0;CF={a:cur,b:fl>0?(fl-1)%n0:-1,f:q-fl}}
+ else if(t>=12.8&&t<13.32){var q2=(t-12.8)/.52,fl2=Math.floor((12.8-6.8)/.52);CF={a:-1,b:fl2%n0,f:q2}}
  if(MESH){meshScene(s,t,cur);return cur}
  // golvplatta
  if(hs>.02){ctx.globalAlpha=ga*Math.min(1,hs*2);slabs.forEach(function(b){drawBox(b,{sa:.95,ta:.97,line:.6,lw:.9,hl:cycle[cur]===slabEl})});ctx.globalAlpha=1}
@@ -158,6 +161,8 @@ function dimLayer(s){
  if(s.dimA<.01)return;ctx.save();ctx.globalAlpha=s.dimA*s.g;ctx.strokeStyle='rgb('+OR+')';ctx.lineWidth=1.4;
  var a=pr(0,-1.8,0),b=pr(PW,-1.8,0);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.moveTo(a[0],a[1]-6);ctx.lineTo(a[0],a[1]+6);ctx.moveTo(b[0],b[1]-6);ctx.lineTo(b[0],b[1]+6);ctx.stroke();
  var m=pr(PW/2,-1.8,0);ctx.fillStyle='rgb('+OR+')';ctx.font='500 11px Poppins,sans-serif';ctx.textAlign='center';ctx.fillText(DIMM,m[0],m[1]+16);ctx.restore()}
+var CF={a:-1,b:-1,f:1};
+function calloutX(s){var g0=s.g,f=CF.f;if(CF.b>=0&&f<1){s.g=g0*(1-ease(f/.5));callout(s,CF.b)}if(CF.a>=0){s.g=g0*ease((f-.45)/.55);callout(s,CF.a)}s.g=g0}
 function callout(s,cur){
  if(mobile||cur<0)return;var e=cycle[cur],g=s.g;
  var q=pr(e.a[0],e.a[1],e.a[2]);var t0=(cur*.95+10.8);var k=1;
@@ -283,7 +288,7 @@ function detDxf(s,t,g){
  ctx.save();ctx.beginPath();ctx.rect(bx,by,bw,bh);ctx.clip();
  for(var i=0;i<N;i++){var a=i*L,u=(tt-a)/L;if(u<0||u>1.05&&i<N-1)continue;var D=DET[i],al=g*cl(u/.08)*(i<N-1?1-cl((u-.92)/.08):1);if(al<=0)continue;
   var cams=D.cams||[[D.w*.28,D.h*.5,D.w*.6,D.h],[D.w*.72,D.h*.5,D.w*.6,D.h]],full=[D.w/2,D.h/2,D.w*1.04,D.h*1.04];
-  var K=[full].concat(cams),m=Math.min(.42,.5/K.length),seg=cl((u-.34)/.6)*(K.length-1),k=Math.min(K.length-2,Math.floor(seg)),f=ease(seg-k);if(K.length<2){k=0;f=0}
+  var K=[full].concat(cams.map(function(c){return[c[0],c[1],Math.min(full[2],c[2]*1.5),Math.min(full[3],c[3]*1.5)]}),[full]),m=Math.min(.42,.5/K.length),seg=cl((u-.4)/.55)*(K.length-1),k=Math.min(K.length-2,Math.floor(seg)),f=ease(seg-k);if(K.length<2){k=0;f=0}
   var A=K[k],B=K[Math.min(k+1,K.length-1)],cx=lerp(A[0],B[0],f),cy=lerp(A[1],B[1],f),vw=lerp(A[2],B[2],f),vh=lerp(A[3],B[3],f),sc=Math.min(bw/vw,bh/vh),ox=bx+bw/2-cx*sc,oy=by+bh/2-cy*sc;
   ctx.globalAlpha=al;ctx.lineJoin='round';ctx.lineCap='round';
   var rv=cl(u/.32);
@@ -294,7 +299,7 @@ function detDxf(s,t,g){
   var ta=cl((u-.28)/.2);if(ta>0){ctx.globalAlpha=al*ta;D.tx.forEach(function(q,qi){var sz=Math.max(5,q.h*1.3*sc);ctx.font=(q.ti?'600 ':'400 ')+sz+'px Poppins,sans-serif';ctx.fillStyle=q.ti?'rgb('+OR+')':ink(.85);ctx.textAlign='left';ctx.fillText(q.t,X(q.x),Y(q.y)+sz*.85)})}
  }
  ctx.restore()}
-function loadDet(){try{fetch('hero_detail.json').then(function(r){return r.json()}).then(function(d){if(!d||!d.length)return;DET=d;SG[2][2]=2.2*d.length;TR=T+SG.reduce(function(m,q){return m+(q[1]-q[0])*(q[2]-1)},0)}).catch(function(){})}catch(e){}}
+function loadDet(){try{fetch('hero_detail.json').then(function(r){return r.json()}).then(function(d){if(!d||!d.length)return;DET=d;SG[2][2]=3*d.length;TR=T+SG.reduce(function(m,q){return m+(q[1]-q[0])*(q[2]-1)},0)}).catch(function(){})}catch(e){}}
 function detailLayer(s,t){
  if(mobile||t<33.6||t>37.3)return;var g=s.g*(1-ease((t-36.8)/.5)),lw5=Math.min(300,W*.34),tx5=W*.5+(W-18-lw5-20-W*.5)/2,k5=.56;
  var q=pr(16.5,-1.9,0),sx=tx5+(q[0]-CX)*k5,sy=H*.55+(q[1]-CY)*k5;
@@ -302,7 +307,7 @@ function detailLayer(s,t){
  ctx.save();ctx.globalAlpha=g;
  // markering runt tagg 20
  if(z<.5){ctx.globalAlpha=g*(1-z*2);ctx.strokeStyle='rgb('+OR+')';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(sx,sy,R+4,0,6.283);ctx.stroke()}
- ctx.beginPath();ctx.arc(sx,sy,R,0,6.283);ctx.clip();ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+ ctx.beginPath();ctx.arc(sx,sy,R,0,6.283);ctx.clip();ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);grid(1);
  var u=Math.min(W/17,H/12.2),ox=W*.5+(W*.5-18)*.36,oy=H*.17,d=cl((t-34.4)/1.8);
  function A(a,b){return cl((d-a)/(b-a))}
  ctx.lineJoin='miter';ctx.strokeStyle=ink(.9);ctx.lineWidth=1.4;
@@ -384,22 +389,22 @@ function meshInit(d){
  syms=ns;MESH=true}
 function meshScene(s,t,cur){
  var g=s.g,ga=s.ga*g;if(ga<.01)return;
- var hl=cur>=0&&cycle[cur]?cycle[cur].cats:null,nv=MSX.length;
+ var hA=CF.a>=0&&cycle[CF.a]?cycle[CF.a].cats:null,hB=CF.b>=0&&cycle[CF.b]?cycle[CF.b].cats:null,fA=ease(CF.f),nv=MSX.length;
  for(var i=0;i<nv;i++){var dx=MV[i*3]-MX,dy=MV[i*3+1]-MY,z=MV[i*3+2],u=cY*dx-sY*dy,v=sY*dx+cY*dy;MSX[i]=CX+u*S;MSY[i]=CY-(v*sinP+z*hs*cosP)*S;MSD[i]=-v*cosP+z*hs*sinP}
  var fa=cl((hs-.12)/.5),plan=1-fa,list=[],base=[];
  MP.forEach(function(p){var tgt=p.g==='wall'?base:list;for(var k=0;k<p.fn;k++){var f=(p.f0+k)*3;tgt.push([(MSD[MF[f]]+MSD[MF[f+1]]+MSD[MF[f+2]])/3,p,f,p.f0+k])}});
  var key=s.yaw*3+s.p+hs;var all;if(fa>.02&&MC.all&&Math.abs(key-MC.key)<.03&&MC.n===list.length+base.length){all=MC.all;for(var q0=0;q0<all.length;q0++){var ff=all[q0][2];all[q0][0]=0}}else{if(fa>.02){list.sort(function(a,b){return a[0]-b[0]});base.sort(function(a,b){return a[0]-b[0]})}all=base.concat(list);MC.all=all;MC.key=key;MC.n=all.length}ctx.lineJoin='round';
- for(var j=0;j<all.length;j++){var it=all[j],p=it[1],f=it[2],a=MF[f],b=MF[f+1],c=MF[f+2],on=hl&&hl.indexOf(p.n)>=0,wall=p.g==='wall';
+ for(var j=0;j<all.length;j++){var it=all[j],p=it[1],f=it[2],a=MF[f],b=MF[f+1],c=MF[f+2],wA=hA&&hA.indexOf(p.n)>=0,wB=hB&&hB.indexOf(p.n)>=0,hw=(wA?fA:0)+(wB?1-fA:0),on=hw>.01,wall=p.g==='wall';
   var ux=MV[b*3]-MV[a*3],uy=MV[b*3+1]-MV[a*3+1],uz=MV[b*3+2]-MV[a*3+2],vx=MV[c*3]-MV[a*3],vy=MV[c*3+1]-MV[a*3+1],vz=MV[c*3+2]-MV[a*3+2];
   var nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,nl=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;nz/=nl;
   var top=wall&&!p.floor&&nz>.9,tq=[[MSX[a],MSY[a]],[MSX[b],MSY[b]],[MSX[c],MSY[c]]];
   if(fa>.02){var sh=Math.abs(.35*nx/nl+.5*ny/nl+.8*nz),gr=Math.round((wall?236:p.g==='drift'?206:222)+22*sh);
    var al=(wall?(p.floor?.9:.2):1)*fa*ga;
-   ctx.fillStyle=on?'rgba('+OR+','+(.35+.35*sh)*fa*ga+')':'rgba('+gr+','+gr+','+gr+','+al+')';poly(tq);ctx.fill()}
+   ctx.fillStyle='rgba('+gr+','+gr+','+gr+','+al+')';poly(tq);ctx.fill();if(on){ctx.fillStyle='rgba('+OR+','+(.35+.35*sh)*fa*ga*hw+')';poly(tq);ctx.fill()}}
   var mk=ME[it[3]];
   if(top&&plan>.02){ctx.fillStyle='rgba(255,255,255,'+plan*ga+')';poly(tq);ctx.fill();hatch(tq,plan*ga*cl((s.p-.9)/.67))}
-  if(mk&&!(p.floor&&plan>.5)){ctx.strokeStyle=on?'rgba('+OR+','+ga+')':ink((wall?.75:.9)*ga*(p.floor?.5:1));ctx.lineWidth=on?1.6:(wall?1.1:.8);ctx.beginPath();
-   if(mk&1){ctx.moveTo(tq[0][0],tq[0][1]);ctx.lineTo(tq[1][0],tq[1][1])}if(mk&2){ctx.moveTo(tq[1][0],tq[1][1]);ctx.lineTo(tq[2][0],tq[2][1])}if(mk&4){ctx.moveTo(tq[2][0],tq[2][1]);ctx.lineTo(tq[0][0],tq[0][1])}ctx.stroke()}}
+  if(mk&&!(p.floor&&plan>.5)){ctx.strokeStyle=ink((wall?.75:.9)*ga*(p.floor?.5:1));ctx.lineWidth=wall?1.1:.8;ctx.beginPath();
+   if(mk&1){ctx.moveTo(tq[0][0],tq[0][1]);ctx.lineTo(tq[1][0],tq[1][1])}if(mk&2){ctx.moveTo(tq[1][0],tq[1][1]);ctx.lineTo(tq[2][0],tq[2][1])}if(mk&4){ctx.moveTo(tq[2][0],tq[2][1]);ctx.lineTo(tq[0][0],tq[0][1])}ctx.stroke();if(on){ctx.strokeStyle='rgba('+OR+','+ga*hw+')';ctx.lineWidth=1.6;ctx.stroke()}}}
  ctx.globalAlpha=1}
 function loadMesh(){try{fetch('hero_model.json').then(function(r){return r.json()}).then(function(d){meshInit(d);if(reduce)draw(22)}).catch(function(){})}catch(e){}}
 function wp(t){var sh=0;for(var i=0;i<SG.length;i++){var a=SG[i][0],b=SG[i][1],f=SG[i][2],ra=a+sh,rb=ra+(b-a)*f;if(t<ra)return t-sh;if(t<rb)return a+(t-ra)/f;sh+=(b-a)*(f-1)}return t-sh}
@@ -409,7 +414,7 @@ function draw(t){
  var e5=mobile?0:(s.p5||0);if(e5>0){ctx.save();var lw5=Math.min(300,W*.34),tx5=W*.5+(W-18-lw5-20-W*.5)/2,k5=lerp(1,.56,e5),cx5=lerp(CX,tx5,e5),cy5=lerp(CY,H*.55,e5);ctx.translate(cx5,cy5);ctx.scale(k5,k5);ctx.translate(-CX,-CY)}
  var cur=scene(s,t);
  planLayer(s,t);dimLayer(s);if(e5>0)ctx.restore();
- pointsLayer(s);callout(s,cur);docLayer(s,t);forradLayer(s,t);legendLayer(s,t);detailLayer(s,t);titleblock(s);ctx.globalAlpha=1;drawLogo(ctx,LG,'PIS',mobile?W/2:W*.745,H*.5,Math.min(H*.5,W*.28),s.gl)}
+ pointsLayer(s);calloutX(s);docLayer(s,t);forradLayer(s,t);legendLayer(s,t);detailLayer(s,t);titleblock(s);ctx.globalAlpha=1;drawLogo(ctx,LG,'PIS',mobile?W/2:W*.745,H*.5,Math.min(H*.5,W*.28),s.gl)}
 var LG=mkImg('PIS');loadMesh();loadComp();loadDet();
 var raf,t0=null,run=false;
 function loop(ts){if(!run)return;if(t0===null)t0=ts;draw((ts-t0)/1000);raf=requestAnimationFrame(loop)}
