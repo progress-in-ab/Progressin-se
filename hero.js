@@ -9,7 +9,7 @@ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matc
 var PARK=true,BL='20,70,255';
 var W,H,dpr,S,CX,CY,mobile,T=PARK?33.4:40,SG=PARK?[[6.8,12.8,1.3]]:[[6.8,12.8,1.3],[33.6,34.4,3],[34.4,36.8,3],[36.8,37.3,3]],TR=T+SG.reduce(function(m,q){return m+(q[1]-q[0])*(q[2]-1)},0),RW,RH,K=1,OX=0,OY=0;
 var PW=20,PD=8,DIMTXT='20 000',DIMM='20,00 m',MESH=null;
-var MX=11.5,MY=3.8,WH=2.6,INK='17,17,17',OR='232,89,12';
+var MX=11.5,MY=3.8,WH=2.6,INK='17,17,17',OR='20,70,255';
 var yaw,cY,sY,sinP,cosP,hs,P_;
 function cl(x){return x<0?0:x>1?1:x}
 function ease(x){x=cl(x);return x*x*(3-2*x)}
@@ -188,7 +188,7 @@ function docFrame(al,g,fs,x,y,w,h,pad,page){
  ctx.fillStyle='rgba(0,0,0,.07)';ctx.fillRect(x+4,y+5,w,h);ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);ctx.strokeStyle=ink(.85);ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
  var ix=x+pad,iw=w-2*pad;text('Skyddsrumsyttrande',ix,y+pad*.8+fs*.5,fs*.62,700,.95);text('Sida '+page+' av 2',x+w-pad,y+pad*.8+fs*.5,fs*.62,400,.7,'right');
  var fy=y+h-pad*.8;ctx.strokeStyle=ink(.85);ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(ix,fy-fs*4.4);ctx.lineTo(ix+iw,fy-fs*4.4);ctx.moveTo(ix,fy+fs*.3);ctx.lineTo(ix+iw,fy+fs*.3);ctx.stroke();
- text('J O H A N   S Ö R B R A N D',x+w/2,fy-fs*2.9,fs*.7,600,.9,'center');text('SKYDDSRUMSSAKKUNNIG · SRG 2044',x+w/2,fy-fs*1.7,fs*.45,400,.6,'center');text('PROGRESS IN SKYDDSRUM',x+w/2,fy-fs*.7,fs*.45,400,.6,'center')}
+ text('P R O G R E S S   I N   A B',x+w/2,fy-fs*2.9,fs*.7,600,.9,'center');text('SKYDDSRUMSSAKKUNNIG',x+w/2,fy-fs*1.7,fs*.45,400,.6,'center');text('ILLUSTRATIVT EXEMPEL',x+w/2,fy-fs*.7,fs*.45,400,.6,'center')}
 function rev(k,x,y,wd,fn){ctx.save();ctx.beginPath();ctx.rect(x-2,y-60,wd*k+4,90);ctx.clip();fn();ctx.restore()}
 function yttrande(s,t){
  var al=s.doc1||0;if(al<.01)return;var g=s.g,w=S*11.4,h=S*17.4,x=CX-w/2-S*1.4,y=CY-h/2,pad=w*.08,fs=w*.042,ix=x+pad,iw=w-2*pad;
