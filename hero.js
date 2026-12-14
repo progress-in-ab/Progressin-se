@@ -6,7 +6,7 @@ function drawLogo(ctx,img,k,cx,cy,sz,a){if(a<=0||!img.complete)return;ctx.save()
 var cv=document.getElementById('herocv');if(!cv)return;
 var ctx=cv.getContext('2d');if(getComputedStyle(cv.parentElement).position==='static')cv.parentElement.style.position='relative';cv.parentElement.style.overflow='hidden';
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-var W,H,dpr,S,CX,CY,mobile,T=40,RW,RH,K=1,OX=0,OY=0;
+var W,H,dpr,S,CX,CY,mobile,T=40,SG=[[6.8,12.8,2.4],[33.6,37.3,3]],TR=T+SG.reduce(function(m,q){return m+(q[1]-q[0])*(q[2]-1)},0),RW,RH,K=1,OX=0,OY=0;
 var PW=20,PD=8,DIMTXT='20 000',DIMM='20,00 m',MESH=null;
 var MX=11.5,MY=3.8,WH=2.6,INK='17,17,17',OR='232,89,12';
 var yaw,cY,sY,sinP,cosP,hs,P_;
@@ -216,7 +216,7 @@ function utrustning(s,t){
   if(r[0]==='G'){text(r[1],ix,yy,fs*.66,700,.95)}else{text(r[0],ix+fs*.7,yy,fs*.66,400,.88);text(r[1],ix+iw,yy,fs*.66,500,.88,'right');ctx.strokeStyle=ink(.12);ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(ix,yy+fs*.55);ctx.lineTo(ix+iw,yy+fs*.55);ctx.stroke()}ctx.restore()});
  ctx.restore()}
 function docLayer(s,t){yttrande(s,t);utrustning(s,t)}
-function forradLayer(s,t){
+function forradOld(s,t){
  if(!s.forr||s.forr<.01)return;var g=s.g*s.forr,z=lerp(.55,1,ease((t-22)/1.4)),w=S*12.5,h=S*9,cx=CX-S*.5,cy=CY+S*.2;
  ctx.save();ctx.globalAlpha=g;ctx.translate(cx,cy);ctx.scale(z,z);ctx.translate(-cx,-cy);
  var x=cx-w/2,y=cy-h/2;
@@ -240,6 +240,33 @@ function forradLayer(s,t){
  text('SKYDDSRUMSFÖRRÅD',x,y-S*.9,Math.max(11,w*.035),700,.95);text('Utrustningsinventering',x,y-S*.2,Math.max(8,w*.022),400,.6);
  ctx.strokeStyle='rgb('+OR+')';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x,y+h+S*.5);ctx.lineTo(x+w,y+h+S*.5);ctx.moveTo(x,y+h+S*.35);ctx.lineTo(x,y+h+S*.65);ctx.moveTo(x+w,y+h+S*.35);ctx.lineTo(x+w,y+h+S*.65);ctx.stroke();
  ctx.restore()}
+
+var COMP=null,CK=['door','agg','toa','res'],CN={door:'PIS_SR_ND_NSD_1100X1850',agg:'PIS_SR_VENTILATIONSAGGREGAT_FAG',toa:'PIS_SR_TOALETT_TOAKÄRL',res:'PIS_SR_RESERVUTGÅNG_LUCKA'},CT={door:'Skyddsrumsdörr',agg:'Ventilationsaggregat med skyddsfilter',toa:'Toalettkärl med lock och sittring',res:'Reservutgång, lucka'};
+function fitText(str,x,y,sz,w,al,maxw){ctx.font=(w||400)+' '+sz+'px Poppins,sans-serif';var m=ctx.measureText(str).width;if(m>maxw)sz*=maxw/m;text(str,x,y,sz,w,al)}
+function compDraw(c,cx,cy,sc,yaw,al){
+ var cy_=Math.cos(yaw),sy_=Math.sin(yaw),pp=.5,sp=Math.sin(pp),cp=Math.cos(pp),L=[];
+ c.p.forEach(function(p){var v=p.v,n=v.length/3,X=new Float32Array(n),Y=new Float32Array(n),D=new Float32Array(n);
+  for(var i=0;i<n;i++){var x=v[i*3]/1000,y=v[i*3+1]/1000,z=v[i*3+2]/1000,u=cy_*x-sy_*y,w=sy_*x+cy_*y;X[i]=cx+u*sc;Y[i]=cy-(w*sp+z*cp)*sc;D[i]=-w*cp+z*sp}
+  for(var k=0;k<p.f.length/3;k++){var a=p.f[k*3],b=p.f[k*3+1],d=p.f[k*3+2];L.push([(D[a]+D[b]+D[d])/3,X,Y,a,b,d,p.e[k]])}});
+ L.sort(function(a,b){return a[0]-b[0]});
+ ctx.lineJoin='round';
+ L.forEach(function(q){var X=q[1],Y=q[2],a=q[3],b=q[4],d=q[5];ctx.fillStyle='rgba(238,238,238,'+.96*al+')';ctx.beginPath();ctx.moveTo(X[a],Y[a]);ctx.lineTo(X[b],Y[b]);ctx.lineTo(X[d],Y[d]);ctx.closePath();ctx.fill();
+  var m=q[6];if(m){ctx.strokeStyle=ink(.85*al);ctx.lineWidth=.8;ctx.beginPath();if(m&1){ctx.moveTo(X[a],Y[a]);ctx.lineTo(X[b],Y[b])}if(m&2){ctx.moveTo(X[b],Y[b]);ctx.lineTo(X[d],Y[d])}if(m&4){ctx.moveTo(X[d],Y[d]);ctx.lineTo(X[a],Y[a])}ctx.stroke()}})}
+function forradLayer(s,t){
+ if(!COMP){forradOld(s,t);return}
+ if(!s.forr||s.forr<.01)return;var g=s.g*s.forr,z=lerp(.6,1,ease((t-22)/1.2)),w=S*14,h=S*10.2,cx=CX-S*.3,cy=CY-S*.55,x=cx-w/2,y=cy-h/2;
+ ctx.save();ctx.globalAlpha=g;ctx.translate(cx,cy);ctx.scale(z,z);ctx.translate(-cx,-cy);
+ ctx.fillStyle='rgba(255,255,255,.98)';ctx.fillRect(x,y,w,h);ctx.strokeStyle=ink(.9);ctx.lineWidth=1.6;ctx.strokeRect(x,y,w,h);
+ var pad=w*.04,fs=Math.max(8,w*.026);ctx.fillStyle=ink(.92);ctx.fillRect(x,y,w,fs*2.4);
+ ctx.fillStyle='#fff';ctx.font='600 '+fs*.9+'px Poppins,sans-serif';ctx.textAlign='left';ctx.fillText('PIS BIM · KOMPONENTER',x+pad,y+fs*1.6);ctx.textAlign='right';ctx.fillText('UTRUSTNING SKYDDSRUMSFÖRRÅD',x+w-pad,y+fs*1.6);ctx.textAlign='left';
+ var gy=y+fs*2.4,cw=w/2,ch=(h-fs*2.4)/2;
+ CK.forEach(function(k,i){var col=i%2,row=(i/2)|0,cx2=x+col*cw+cw/2,cy2=gy+row*ch,kk=cl((t-22.4-i*.3)/.45);if(kk<=0)return;
+  ctx.save();ctx.globalAlpha=g*kk;ctx.strokeStyle=ink(.14);ctx.lineWidth=.8;ctx.strokeRect(x+col*cw+4,cy2+4,cw-8,ch-8);
+  var c=COMP[k],sc=Math.min(cw,ch)*.5;compDraw(c,cx2,cy2+ch*.42,sc,.7+t*.8+i*1.3,1);
+  ctx.fillStyle=ink(.9);fitText(CN[k],x+col*cw+pad*.7,cy2+ch-fs*1.5,fs*.72,700,.9,cw-pad*1.4);fitText(CT[k],x+col*cw+pad*.7,cy2+ch-fs*.5,fs*.66,400,.6,cw-pad*1.4);
+  ctx.strokeStyle='rgb('+OR+')';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x+col*cw+pad*.7,cy2+ch-fs*2.5);ctx.lineTo(x+col*cw+pad*.7+fs*2.2,cy2+ch-fs*2.5);ctx.stroke();ctx.restore()});
+ ctx.restore()}
+function loadComp(){try{fetch('hero_comp.json').then(function(r){return r.json()}).then(function(d){COMP=d;if(reduce)draw(22)}).catch(function(){})}catch(e){}}
 var LEGT={'01':'Skyddsrumsdörr','04':'Skyddsplåt, genomföring','12':'Tilluftsrör med utblås','16':'Vattenkärl 100 l','20':'Reservutgång BE 6x8','21':'TC-utrymme','24':'Ventilationsaggregat','26':'Skyddsrumsförråd','33':'Luftsluss'};
 function legendLayer(s,t){
  if(mobile||t<30.4||t>36.9)return;var g=s.g*ease((t-30.4)/.5),w=Math.min(300,W*.34),x=W-w-18,y=18,rh=17,h=26+LEGN.length*rh+8;
@@ -260,20 +287,38 @@ function detailLayer(s,t){
  var u=Math.min(W/17,H/12.2),ox=W*.5+(W*.5-18)*.36,oy=H*.17,d=cl((t-34.4)/1.8);
  function A(a,b){return cl((d-a)/(b-a))}
  ctx.lineJoin='miter';ctx.strokeStyle=ink(.9);ctx.lineWidth=1.4;
- // väggar och platta
- ctx.globalAlpha=g*A(0,.35);var L=[[ox,oy+1.2*u,1.3*u,5.2*u],[ox+3*u,oy+1.2*u,1.3*u,5.2*u],[ox-1.4*u,oy+.2*u,2.7*u,1*u],[ox+3*u,oy+.2*u,2.7*u,1*u],[ox-1.4*u,oy+6.4*u,7.1*u,.6*u]];
- L.forEach(function(r){ctx.strokeStyle=ink(.9);ctx.lineWidth=1.4;ctx.strokeRect(r[0],r[1],r[2],r[3]);ctx.strokeStyle=ink(.35);ctx.lineWidth=.8;hatchRect(r[0],r[1],r[2],r[3],7)});
- // lucka och gångjärn
- ctx.globalAlpha=g*A(.3,.6);ctx.strokeStyle=ink(.95);ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(ox+1.05*u,oy+.05*u);ctx.lineTo(ox+3.25*u,oy+.05*u);ctx.stroke();ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(ox+1.1*u,oy-.15*u,.14*u,0,6.283);ctx.stroke();
- // stege
- ctx.globalAlpha=g*A(.5,.8);ctx.strokeStyle=ink(.85);ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(ox+1.85*u,oy+1.3*u);ctx.lineTo(ox+1.85*u,oy+6.3*u);ctx.moveTo(ox+2.5*u,oy+1.3*u);ctx.lineTo(ox+2.5*u,oy+6.3*u);ctx.stroke();ctx.lineWidth=1;for(var i=0;i<11;i++){ctx.beginPath();ctx.moveTo(ox+1.85*u,oy+1.6*u+i*.45*u);ctx.lineTo(ox+2.5*u,oy+1.6*u+i*.45*u);ctx.stroke()}
- // mått
- ctx.globalAlpha=g*A(.75,1);ctx.strokeStyle='rgb('+OR+')';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(ox+1.3*u,oy-.6*u);ctx.lineTo(ox+3*u,oy-.6*u);ctx.moveTo(ox+1.3*u,oy-.72*u);ctx.lineTo(ox+1.3*u,oy-.48*u);ctx.moveTo(ox+3*u,oy-.72*u);ctx.lineTo(ox+3*u,oy-.48*u);
- ctx.moveTo(ox-1.9*u,oy+.2*u);ctx.lineTo(ox-1.9*u,oy+6.4*u);ctx.moveTo(ox-2.02*u,oy+.2*u);ctx.lineTo(ox-1.78*u,oy+.2*u);ctx.moveTo(ox-2.02*u,oy+6.4*u);ctx.lineTo(ox-1.78*u,oy+6.4*u);ctx.stroke();
- ctx.fillStyle='rgb('+OR+')';ctx.font='500 '+Math.max(9,u*.28)+'px Poppins,sans-serif';ctx.textAlign='center';ctx.fillText('800',ox+2.15*u,oy-.72*u);ctx.save();ctx.translate(ox-2.1*u,oy+3.3*u);ctx.rotate(-1.5708);ctx.fillText('2 700',0,0);ctx.restore();
- // rubrik och anmärkningar
- ctx.globalAlpha=g*A(.6,1);text('D20  RESERVUTGÅNG BE 6x8',ox-1.4*u,oy+8.1*u,Math.max(11,u*.36),700,.95);ctx.strokeStyle=ink(.9);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(ox-1.4*u,oy+8.3*u);ctx.lineTo(ox+5.7*u,oy+8.3*u);ctx.stroke();text('1:10',ox-1.4*u,oy+8.8*u,Math.max(9,u*.28),400,.6);
- var ny=oy+1.4*u,nx=ox+5.9*u;['Stålluka med gångjärn','Stege av stål','Tätning mot betong','Schakt genom platta'].forEach(function(r,i){text('· '+r,nx,ny+i*.55*u,Math.max(9,u*.27),400,.8)});
+
+ var du=Math.min(W*.5/17.6,H/11),ex=W*.47+1.4*du,ey=H*.5-4.2*du,fz=Math.max(8,du*.23),fo2=cl((t-35.6)/.3);
+ function lab(str,tx,ty,px,py,al,right){ctx.save();ctx.globalAlpha=g*al;ctx.strokeStyle=ink(.55);ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(tx,ty-fz*.35);ctx.lineTo(px,py);ctx.stroke();ctx.fillStyle='rgb('+OR+')';ctx.beginPath();ctx.arc(px,py,2.2,0,7);ctx.fill();text(str,tx,ty,fz,500,.85,right?'right':'left');ctx.restore()}
+ function ttl(str,x,y,al){ctx.globalAlpha=g*al;text(str,x,y,Math.max(11,du*.34),700,.95);ctx.strokeStyle=ink(.9);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x,y+4);ctx.lineTo(x+str.length*du*.245,y+4);ctx.stroke();text('1:10',x,y+du*.48,Math.max(9,du*.26),400,.6)}
+ function hz(x,y,w,h,sp,al){ctx.strokeStyle=ink(.9);ctx.lineWidth=1.3;ctx.strokeRect(x,y,w,h);ctx.strokeStyle=ink(.32);ctx.lineWidth=.8;hatchRect(x,y,w,h,sp||6)}
+ // ---- E1-18 Reservutgång BE 8x8
+ var a1=cl((t-34.4)/.5)*(1-fo2),l1=cl((t-34.9)/.6)*(1-fo2);
+ if(a1>0){var X=ex+2.2*du,Y=ey,u=du;ctx.lineJoin='miter';ctx.globalAlpha=g*a1;
+  ctx.fillStyle='rgba(205,205,205,.9)';ctx.fillRect(X,Y,5.4*u,4.6*u);ctx.strokeStyle=ink(.9);ctx.lineWidth=1.4;ctx.strokeRect(X,Y,5.4*u,4.6*u);ctx.fillStyle='#fff';ctx.fillRect(X+.3*u,Y+.3*u,4.8*u,4*u);ctx.strokeRect(X+.3*u,Y+.3*u,4.8*u,4*u);
+  for(var r=0;r<2;r++)for(var c=0;c<8;c++){var ex0=X+.42*u+c*.585*u,ey0=r?Y+2.7*u:Y+.42*u;ctx.fillStyle='#fff';ctx.lineWidth=1;ctx.strokeStyle=ink(.85);ctx.fillRect(ex0,ey0,.55*u,1.5*u);ctx.strokeRect(ex0,ey0,.55*u,1.5*u);ctx.strokeRect(ex0+.19*u,ey0+.35*u,.17*u,.8*u)}
+  ctx.fillStyle='#fff';ctx.fillRect(X-.4*u,Y+1.95*u,6.2*u,.7*u);hz(X-.4*u,Y+1.95*u,6.2*u,.7*u,5);ctx.fillStyle='#fff';ctx.strokeStyle=ink(.9);[X,X+5.4*u].forEach(function(bx){ctx.beginPath();ctx.arc(bx,Y+2.3*u,.17*u,0,7);ctx.fill();ctx.stroke()});
+  ctx.strokeStyle=ink(.5);ctx.lineWidth=.8;ctx.setLineDash([6,3]);ctx.beginPath();ctx.moveTo(X-.8*u,Y+2.3*u);ctx.lineTo(X+6.2*u,Y+2.3*u);ctx.moveTo(X+2.7*u,Y-.5*u);ctx.lineTo(X+2.7*u,Y+5.1*u);ctx.stroke();ctx.setLineDash([]);
+  lab('KARM',X-1.1*u,Y+.2*u,X+.1*u,Y+.8*u,l1,1);lab('TRÄKILAR, EN PER ELEMENT',X-1.1*u,Y+1.2*u,X+.55*u,Y+1.7*u,l1,1);lab('FÖRDELNINGSBALK',X-1.1*u,Y+2.9*u,X+.6*u,Y+2.5*u,l1,1);lab('BETONGELEMENT',X-1.1*u,Y+3.5*u,X+.9*u,Y+3.3*u,l1,1);lab('HANDTAG',X-1.1*u,Y+4.1*u,X+1.6*u,Y+3.8*u,l1,1);
+  // sektion B-B
+  var Sx=X+8.4*u;ctx.fillStyle='#fff';ctx.globalAlpha=g*a1;hz(Sx+2.4*u,Y-.5*u,1.1*u,.8*u,5);hz(Sx+2.4*u,Y+4.3*u,1.1*u,.9*u,5);
+  ctx.fillStyle='#fff';ctx.fillRect(Sx+1.0*u,Y+.45*u,1.55*u,3.7*u);hz(Sx+1.0*u,Y+.45*u,1.55*u,3.7*u,4);ctx.strokeStyle=ink(.3);ctx.lineWidth=.7;hatchRect(Sx+1.0*u,Y+.45*u,1.55*u,3.7*u,4,1);
+  ctx.strokeStyle=ink(.9);ctx.lineWidth=1.4;ctx.strokeRect(Sx+.85*u,Y+.3*u,.2*u,4*u);ctx.strokeRect(Sx+.35*u,Y+.8*u,.5*u,.55*u);ctx.strokeRect(Sx+.35*u,Y+3.2*u,.5*u,.55*u);ctx.fillStyle='#fff';ctx.fillRect(Sx+.3*u,Y+1.95*u,.6*u,.7*u);ctx.strokeRect(Sx+.3*u,Y+1.95*u,.6*u,.7*u);
+  ctx.beginPath();ctx.moveTo(Sx-.3*u,Y+2.3*u);ctx.lineTo(Sx+3.1*u,Y+2.3*u);ctx.stroke();ctx.strokeRect(Sx+2.55*u,Y+2.15*u,.3*u,.3*u);
+  lab('HANDTAG',Sx-.1*u,Y+.4*u,Sx+.6*u,Y+.9*u,l1,1);lab('HELGÄNGAD STÅNG',Sx+3.6*u,Y+1.7*u,Sx+3.0*u,Y+2.3*u,l1);lab('BETONGELEMENT',Sx+3.6*u,Y+3.1*u,Sx+2.3*u,Y+3.0*u,l1);lab('KARM',Sx+3.6*u,Y+4.0*u,Sx+.95*u,Y+4.0*u,l1);
+  ctx.globalAlpha=g*l1;text('VY FRÅN INSIDA',X,Y+5.1*u,fz*1.1,600,.8);text('SEKTION B-B',Sx,Y+5.1*u,fz*1.1,600,.8);
+  ttl('E1-18  RESERVUTGÅNG BE 8x8',X-1.1*u,Y+6.3*u,l1)}
+ // ---- A2b-01 Dörrtrycke och gångjärn
+ var a2=cl((t-35.9)/.5),l2=cl((t-36.3)/.5);
+ if(a2>0){var X=ex+.3*du,Y=ey+.4*du,u=du;ctx.lineJoin='miter';ctx.globalAlpha=g*a2;ctx.fillStyle='#fff';
+  hz(X,Y,2.1*u,3.6*u,6);hz(X+2.8*u,Y,3.4*u,3.6*u,7);ctx.fillStyle='rgba(205,205,205,.95)';ctx.fillRect(X+1.7*u,Y+.4*u,.5*u,2.8*u);ctx.strokeStyle=ink(.9);ctx.lineWidth=1.4;ctx.strokeRect(X+1.7*u,Y+.4*u,.5*u,2.8*u);ctx.strokeRect(X+2.1*u,Y+1.5*u,1.8*u,.6*u);ctx.fillRect(X+3.7*u,Y+1.3*u,.6*u,1*u);ctx.strokeRect(X+3.7*u,Y+1.3*u,.6*u,1*u);
+  ctx.fillStyle='#fff';[[1.95,.8],[1.95,2.7],[2.6,1.8]].forEach(function(p){ctx.beginPath();ctx.arc(X+p[0]*u,Y+p[1]*u,.1*u,0,7);ctx.fill();ctx.stroke()});
+  lab('SKYDDSRUMSVÄGG',X-.1*u,Y-.35*u,X+.5*u,Y+.4*u,l2);lab('DÖRRBLAD',X+4.5*u,Y-.35*u,X+4.9*u,Y+.4*u,l2);lab('GÅNGJÄRNSSPRINT',X+1.4*u,Y+3.95*u,X+2.5*u,Y+1.85*u,l2);lab('KULLAGER',X-.1*u,Y+4.45*u,X+1.95*u,Y+2.7*u,l2);lab('JUSTERSKRUV',X+3.6*u,Y+4.45*u,X+3.9*u,Y+1.9*u,l2);
+  // dörrtrycke
+  var Z=X+8*u;hz(Z+2.4*u,Y,1.6*u,3.6*u,6);ctx.fillStyle='#fff';hz(Z-.6*u,Y+1.3*u,2.6*u,1.2*u,7);ctx.strokeStyle=ink(.9);ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(Z+1.0*u,Y+.4*u);ctx.lineTo(Z+1.0*u,Y+3.0*u);ctx.stroke();ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(Z+1.0*u,Y+.6*u);ctx.quadraticCurveTo(Z-.9*u,Y+.4*u,Z-1.2*u,Y+.1*u);ctx.moveTo(Z+1.0*u,Y+2.8*u);ctx.quadraticCurveTo(Z-.9*u,Y+3.0*u,Z-1.2*u,Y+3.3*u);ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(Z+.85*u,Y+.2*u,.3*u,.2*u);ctx.strokeRect(Z+.85*u,Y+.2*u,.3*u,.2*u);ctx.fillRect(Z+.85*u,Y+3.0*u,.3*u,.2*u);ctx.strokeRect(Z+.85*u,Y+3.0*u,.3*u,.2*u);ctx.strokeRect(Z+1.8*u,Y+1.2*u,.7*u,1.4*u);
+  lab('DÖRRTRYCKE',Z-.3*u,Y-.35*u,Z-.9*u,Y+.25*u,l2);lab('MUTTER OCH BRICKA',Z+1.5*u,Y-.35*u,Z+1.0*u,Y+.3*u,l2);lab('LÅSKOLV',Z+2.6*u,Y+4.0*u,Z+2.2*u,Y+2.4*u,l2);lab('TÄTNINGSLIST',Z-.6*u,Y+4.45*u,Z+.2*u,Y+2.4*u,l2);lab('SKYDDSRUMSVÄGG',Z+2.6*u,Y+4.45*u,Z+3.5*u,Y+3.2*u,l2);
+  ctx.globalAlpha=g*l2;text('GÅNGJÄRN, UTSIDA',X,Y+5.0*u,fz*1.1,600,.8);text('DÖRRTRYCKE',Z-.6*u,Y+5.0*u,fz*1.1,600,.8);
+  ttl('A2b-01  DÖRRTRYCKE OCH GÅNGJÄRN SKYDDSDÖRR',X,Y+6.2*u,l2)}
  ctx.restore()}
 
 // ---- riktig IFC-geometri (förenklad) ----
@@ -336,23 +381,24 @@ function meshScene(s,t,cur){
   if(mk&&!(p.floor&&plan>.5)){ctx.strokeStyle=on?'rgba('+OR+','+ga+')':ink((wall?.75:.9)*ga*(p.floor?.5:1));ctx.lineWidth=on?1.6:(wall?1.1:.8);ctx.beginPath();
    if(mk&1){ctx.moveTo(tq[0][0],tq[0][1]);ctx.lineTo(tq[1][0],tq[1][1])}if(mk&2){ctx.moveTo(tq[1][0],tq[1][1]);ctx.lineTo(tq[2][0],tq[2][1])}if(mk&4){ctx.moveTo(tq[2][0],tq[2][1]);ctx.lineTo(tq[0][0],tq[0][1])}ctx.stroke()}}
  ctx.globalAlpha=1}
-function loadMesh(){try{fetch('hero_model.json').then(function(r){return r.json()}).then(function(d){meshInit(d);if(reduce)draw(13)}).catch(function(){})}catch(e){}}
+function loadMesh(){try{fetch('hero_model.json').then(function(r){return r.json()}).then(function(d){meshInit(d);if(reduce)draw(22)}).catch(function(){})}catch(e){}}
+function wp(t){var sh=0;for(var i=0;i<SG.length;i++){var a=SG[i][0],b=SG[i][1],f=SG[i][2],ra=a+sh,rb=ra+(b-a)*f;if(t<ra)return t-sh;if(t<rb)return a+(t-ra)/f;sh+=(b-a)*(f-1)}return t-sh}
 function draw(t){
- t=((t%T)+T)%T;var s=state(t);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
+ t=((t%TR)+TR)%TR;t=wp(t);var s=state(t);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
  sinP=Math.sin(s.p);cosP=Math.cos(s.p);hs=s.hs;yaw=s.yaw;cY=Math.cos(yaw);sY=Math.sin(yaw);
  var e5=mobile?0:(s.p5||0);if(e5>0){ctx.save();var lw5=Math.min(300,W*.34),tx5=W*.5+(W-18-lw5-20-W*.5)/2,k5=lerp(1,.56,e5),cx5=lerp(CX,tx5,e5),cy5=lerp(CY,H*.55,e5);ctx.translate(cx5,cy5);ctx.scale(k5,k5);ctx.translate(-CX,-CY)}
  var cur=scene(s,t);
  planLayer(s,t);dimLayer(s);if(e5>0)ctx.restore();
  pointsLayer(s);callout(s,cur);docLayer(s,t);forradLayer(s,t);legendLayer(s,t);detailLayer(s,t);titleblock(s);ctx.globalAlpha=1;drawLogo(ctx,LG,'PIS',mobile?W/2:W*.745,H*.5,Math.min(H*.5,W*.28),s.gl)}
-var LG=mkImg('PIS');loadMesh();
+var LG=mkImg('PIS');loadMesh();loadComp();
 var raf,t0=null,run=false;
 function loop(ts){if(!run)return;if(t0===null)t0=ts;draw((ts-t0)/1000);raf=requestAnimationFrame(loop)}
 function start(){if(run||reduce)return;run=true;t0=null;raf=requestAnimationFrame(loop)}
 function stop(){run=false;cancelAnimationFrame(raf)}
 size();
-if(reduce){draw(13)}else{
+if(reduce){draw(22)}else{
  if('IntersectionObserver' in window){new IntersectionObserver(function(e){e[0].isIntersecting?start():stop()}).observe(cv)}else start();
  document.addEventListener('visibilitychange',function(){document.hidden?stop():start()})}
-var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();if(reduce)draw(13)},150)});
-window.__hero={draw:function(t){size();draw(t)},stop:stop,T:T};
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();if(reduce)draw(22)},150)});
+window.__hero={draw:function(t){size();draw(t)},stop:stop,T:TR};
 })();
