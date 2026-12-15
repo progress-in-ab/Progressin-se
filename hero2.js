@@ -10,7 +10,7 @@ if(getComputedStyle(cv.parentElement).position==='static')cv.parentElement.style
 cv.parentElement.style.overflow='hidden';
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 var W,H,dpr,mobile,R,RW,RH,K=1,OX=0,OY=0,OR='232,89,12',T=24;
-var cvE=document.getElementById('herocv2');if(cvE&&cvE.getAttribute('data-scene')==='bygg')OR='14,159,110';
+var cvE=document.getElementById('herocv2');if(cvE&&cvE.getAttribute('data-scene')==='bygg')OR='14,159,110';if(cvE&&cvE.getAttribute('data-scene')==='tech')OR='232,166,0';
 function cl(x){return x<0?0:x>1?1:x}
 function ease(x){x=cl(x);return x*x*(3-2*x)}
 function ink(a){return'rgba(17,17,17,'+a+')'}
