@@ -7,7 +7,7 @@ var cv=document.getElementById('herocv');if(!cv)return;
 var ctx=cv.getContext('2d');if(getComputedStyle(cv.parentElement).position==='static')cv.parentElement.style.position='relative';cv.parentElement.style.overflow='hidden';
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 var PARK=true,BL='20,70,255';
-var W,H,dpr,S,CX,CY,mobile,T=PARK?34.05:40,SG=PARK?[[6.8,12.8,1.3]]:[[6.8,12.8,1.3],[33.6,34.4,3],[34.4,36.8,3],[36.8,37.3,3]],TR=T+SG.reduce(function(m,q){return m+(q[1]-q[0])*(q[2]-1)},0),RW,RH,K=1,OX=0,OY=0;
+var W,H,dpr,S,CX,CY,mobile,T=PARK?33.7:40,SG=PARK?[[6.8,12.8,1.3]]:[[6.8,12.8,1.3],[33.6,34.4,3],[34.4,36.8,3],[36.8,37.3,3]],TR=T+SG.reduce(function(m,q){return m+(q[1]-q[0])*(q[2]-1)},0),RW,RH,K=1,OX=0,OY=0;
 var PW=20,PD=8,DIMTXT='20 000',DIMM='20,00 m',MESH=null;
 var MX=11.5,MY=3.8,WH=2.6,INK='17,17,17',OR='20,70,255';
 var yaw,cY,sY,sinP,cosP,hs,P_;
@@ -423,7 +423,7 @@ function meshScene(s,t,cur){
 function loadMesh(){try{fetch('hero_model.json').then(function(r){return r.json()}).then(function(d){meshInit(d);if(reduce)draw(22)}).catch(function(){})}catch(e){}}
 function wp(t){var sh=0;for(var i=0;i<SG.length;i++){var a=SG[i][0],b=SG[i][1],f=SG[i][2],ra=a+sh,rb=ra+(b-a)*f;if(t<ra)return t-sh;if(t<rb)return a+(t-ra)/f;sh+=(b-a)*(f-1)}return t-sh}
 function draw(t){
- t=((t%TR)+TR)%TR;t=wp(t);var pk=1,tp=t;if(PARK){pk=1-ease((t-29.0)/1.0);if(t>=30.1)t+=7.5}var s=state(t);if(PARK){s.g*=pk;s.tb=1-ease((tp-28.3)/.7);s.gl=ease((tp-30.4)/1.2)*(t>40.6?Math.max(0,(41.5-t)/.9):1)}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
+ t=((t%TR)+TR)%TR;t=wp(t);var pk=1,tp=t;if(PARK){pk=1-ease((t-28.8)/.9);if(t>=29.8)t+=7.8}var s=state(t);if(PARK){s.g*=pk;s.tb=1-ease((tp-27.6)/.6);var plf=1-ease((tp-27.9)/.6);s.planA*=plf;s.dimA*=plf;s.ga*=plf;s.p5*=plf;s.gl=ease((tp-30.1)/1.2)*(t>40.6?Math.max(0,(41.5-t)/.9):1)}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
  sinP=Math.sin(s.p);cosP=Math.cos(s.p);hs=s.hs;yaw=s.yaw;cY=Math.cos(yaw);sY=Math.sin(yaw);
  var e5=mobile?0:(s.p5||0);if(e5>0){ctx.save();var lw5=Math.min(300,W*.34),tx5=W*.5+(W-18-lw5-20-W*.5)/2,k5=lerp(1,.56,e5),cx5=lerp(CX,tx5,e5),cy5=lerp(CY,H*.55,e5);ctx.translate(cx5,cy5);ctx.scale(k5,k5);ctx.translate(-CX,-CY)}
  var e2=0;

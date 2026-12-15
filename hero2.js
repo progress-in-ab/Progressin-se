@@ -10,6 +10,7 @@ if(getComputedStyle(cv.parentElement).position==='static')cv.parentElement.style
 cv.parentElement.style.overflow='hidden';
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 var W,H,dpr,mobile,R,RW,RH,K=1,OX=0,OY=0,OR='232,89,12',T=24;
+var cvE=document.getElementById('herocv2');if(cvE&&cvE.getAttribute('data-scene')==='bygg')OR='14,159,110';
 function cl(x){return x<0?0:x>1?1:x}
 function ease(x){x=cl(x);return x*x*(3-2*x)}
 function ink(a){return'rgba(17,17,17,'+a+')'}
@@ -19,7 +20,7 @@ function tx(s,x,y,sz,w,a,al){ctx.font=(w||400)+' '+sz+'px Poppins,sans-serif';ct
 function box(x,y,w,h,a){ctx.fillStyle='rgba(255,255,255,.96)';ctx.fillRect(x,y,w,h);ctx.strokeStyle=ink(a==null?.85:a);ctx.lineWidth=1;ctx.strokeRect(x,y,w,h)}
 function stageBox(rows,act,g,top){if(mobile)return;var w=176,h=22+rows.length*14,x=W-w-18,y=top?16:H-h-12;ctx.save();ctx.globalAlpha=g;box(x,y,w,h);
  rows.forEach(function(r,i){var yy=y+4+i*14,on=act===i;ctx.fillStyle=ink(on?.92:.12);ctx.fillRect(x+8,yy+3,6,6);tx(r,x+20,yy+10,9,on?600:400,on?.95:.5)});
- ctx.strokeStyle=ink(.2);ctx.beginPath();ctx.moveTo(x,y+h-14);ctx.lineTo(x+w,y+h-14);ctx.stroke();tx('GENERISKT EXEMPEL · P.I. AB',x+8,y+h-4,7.5,500,.55);ctx.restore()}
+ ctx.strokeStyle=ink(.2);ctx.beginPath();ctx.moveTo(x,y+h-14);ctx.lineTo(x+w,y+h-14);ctx.stroke();tx('ILLUSTRATIVT EXEMPEL',x+8,y+h-4,7.5,500,.55);ctx.restore()}
 function line(x0,y0,x1,y1,a,lw){ctx.strokeStyle=ink(a);ctx.lineWidth=lw||1;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke()}
 function orange(x0,y0,x1,y1,lw){ctx.strokeStyle='rgb('+OR+')';ctx.lineWidth=lw||1.3;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke()}
 function hatchRect(x,y,w,h,a){ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.strokeStyle=ink(a);ctx.lineWidth=.7;ctx.beginPath();for(var k=x-h;k<x+w;k+=5){ctx.moveTo(k,y+h);ctx.lineTo(k+h,y)}ctx.stroke();ctx.restore()}
@@ -118,6 +119,9 @@ function kris(t,g){
 var rows3=['01 LÄGESBILD','02 PLANERING','03 ÖVNING OCH UPPFÖLJNING'];
 var LG=mkImg(scene==='bygg'?'PIB':scene==='tech'?'PIT':'PIK');
 function drawFrame(t){
+ if(scene==='bygg'){var Tb=18.9;t=((t%Tb)+Tb)%Tb;var gb=(t<.4?t/.4:1)*(t>14.4?1-ease((t-14.4)/.7):1),glb=ease((t-15.4)/.7)*(t>18.2?(Tb-t)/.7:1);
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
+  bygg(t+3.2,gb);ctx.globalAlpha=1;drawLogo(ctx,LG,'PIB',R.x+R.w/2,R.y+R.h/2,Math.min(R.h*.5,R.w*.34),glb);return}
  t=((t%T)+T)%T;var g=(t<.4?t/.4:1)*(t>19.5?1-ease((t-19.5)/.7):1),gl=ease((t-20.5)/.7)*(t>23.3?(T-t)/.7:1);
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
  if(scene==='bygg')bygg(t,g);else if(scene==='tech')tech(t,g);else{kris(t,g);stageBox(rows3,t<5?0:t<13?1:2,g)}
