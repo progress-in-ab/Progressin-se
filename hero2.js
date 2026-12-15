@@ -145,9 +145,9 @@ function drawFrame(t){
  if(scene==='bygg'){var Tb=18.9;t=((t%Tb)+Tb)%Tb;var gb=(t<.4?t/.4:1)*(t>14.4?1-ease((t-14.4)/.7):1),glb=ease((t-15.4)/.7)*(t>18.2?(Tb-t)/.7:1);
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
   bygg(t+3.2,gb);ctx.globalAlpha=1;drawLogo(ctx,LG,'PIB',R.x+R.w/2,R.y+R.h/2,Math.min(R.h*.5,R.w*.34),glb);return}
- t=((t%T)+T)%T;var g=(t<.4?t/.4:1)*(t>19.5?1-ease((t-19.5)/.7):1),gl=ease((t-20.5)/.7)*(t>23.3?(T-t)/.7:1);
+ var tr=t;t=((t%T)+T)%T;var g=(t<.4?t/.4:1)*(t>19.5?1-ease((t-19.5)/.7):1),gl=ease((t-20.5)/.7)*(t>23.3?(T-t)/.7:1);
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
- if(scene==='tech'){var dkp=(t<1.6?ease(t/1.6):1)*(t>19.5?1-ease((t-19.5)/.7):1);net(t,dkp);g=g*(t<.5?0:t<1.2?ease((t-.5)/.7):1)}
+ if(scene==='tech'){var dkp=t<1.2?ease((t+1.6)/2.8):t<19.5?1:t<20.2?1-ease((t-19.5)/.7):t<22.4?0:ease((t-22.4)/2.8);net(tr,dkp);g=g*(t<.5?0:t<1.2?ease((t-.5)/.7):1)}
  if(scene==='bygg')bygg(t,g);else if(scene==='tech')tech(t,g);else{kris(t,g);stageBox(rows3,t<5?0:t<13?1:2,g)}
  ctx.globalAlpha=1;drawLogo(ctx,LG,scene==='bygg'?'PIB':scene==='tech'?'PIT':'PIK',R.x+R.w/2,R.y+R.h/2,Math.min(R.h*.5,R.w*.34),gl)}
 var raf,t0=null,run=false;
