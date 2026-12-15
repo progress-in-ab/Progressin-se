@@ -72,14 +72,14 @@ function tech(t,g){
  // regelverk
  var kb=ease((t-.2)/.6);ctx.globalAlpha=g*kb;box(x0,y0,w,barH,.85);tx('REGELVERK OCH SAKKUNNIGGRÄNSSNITT',x0+10,y0+barH*.66,8.5,600,.85);
  // kolumnrubriker
- ctx.globalAlpha=g*ease((t-.5)/.5);tx('ANVÄNDARE',nx,y1-8,8,500,.5);tx('PLATTFORM',px,y1-8,8,500,.5);tx('APPAR',ax,y1-8,8,500,.5);
+ ctx.globalAlpha=g*ease((t-.5)/.5);tx('ANVÄNDARE',nx,y1-8,8,500,.5);tx('PLATTFORM',px,y1-8,8,500,.5);tx('DIGITALA VERKTYG',ax,y1-8,8,500,.5);
  // användare
  var U=[['FASTIGHETSÄGARE','Skyddsrum i förvaltning'],['SKYDDSRUMSSAKKUNNIG','Statusbesiktning'],['BYGGPROJEKT','Nyproduktion av skyddsrum']];
  for(var i=0;i<3;i++){var yy=y1+i*(rh+gapY),k=ease((t-.8-i*.5)/.6);ctx.globalAlpha=g*k;box(nx,yy,nw,rh,.85);tx(U[i][0],nx+9,yy+rh*.42,8.5,600,.9);tx(U[i][1],nx+9,yy+rh*.42+13,8,400,.6)}
  // plattform
  var pk=ease((t-2)/.7);ctx.globalAlpha=g*pk;box(px,y1,pw,y2-y1,.9);
  tx('PROGRESS IN TECH',px+10,y1+18,9,700,.95);
- var L=['DATA','DOKUMENT','UPPFÖLJNING'];
+ var L=['INSAMLING','STRUKTUR','KONTROLL'];
  for(i=0;i<3;i++){var ly=y1+38+i*((y2-y1-52)/3),lk=ease((t-2.5-i*.3)/.5);ctx.globalAlpha=g*pk*lk;ctx.strokeStyle=ink(.55);ctx.lineWidth=1;ctx.strokeRect(px+10,ly,pw-20,(y2-y1-52)/3-8);tx(L[i],px+18,ly+((y2-y1-52)/3-8)*.62,8,500,.75)}
  // regelverk -> plattform
  var rk=cl((t-3.4)/.7);ctx.globalAlpha=g;if(rk>0){orange(px+pw/2,y0+barH,px+pw/2,lerp(y0+barH,y1,rk),1.3)}
@@ -87,12 +87,12 @@ function tech(t,g){
  for(i=0;i<3;i++){var cy=y1+i*(rh+gapY)+rh/2,kk=cl((t-3-i*.4)/.7);ctx.globalAlpha=g;if(kk>0){line(nx+nw,cy,lerp(nx+nw,px,kk),cy,.55,1);
    if(kk>.99){var u=((t*.35+i*.33)%1);ctx.fillStyle='rgb('+OR+')';ctx.fillRect(lerp(nx+nw,px,u)-2.5,cy-2.5,5,5)}}}
  // plattform -> appar
- var AP=['P1','P2','P3'];
+ var AP=['KONTROLL','DOKUMENTATION','UPPFÖLJNING'];
  for(i=0;i<3;i++){var cy2=y1+i*(rh+gapY)+rh/2,k2=cl((t-5.2-i*.5)/.7),kb2=ease((t-5.8-i*.5)/.6);ctx.globalAlpha=g;if(k2>0){orange(px+pw,cy2,lerp(px+pw,ax,k2),cy2,1.3)}
-   ctx.globalAlpha=g*kb2;box(ax,y1+i*(rh+gapY),aw,rh,.85);tx(AP[i],ax+10,y1+i*(rh+gapY)+rh*.55,17,600,.95);tx('APP',ax+aw-9,y1+i*(rh+gapY)+rh*.42,7.5,500,.5,'right');
+   ctx.globalAlpha=g*kb2;box(ax,y1+i*(rh+gapY),aw,rh,.85);tx(AP[i],ax+9,y1+i*(rh+gapY)+rh*.42,8,600,.9);tx('Digitalt stöd',ax+9,y1+i*(rh+gapY)+rh*.42+13,7.5,400,.55);
    if(t>8+i*.6){chk(ax+aw-22,y1+i*(rh+gapY)+rh-20,10,ease((t-8-i*.6)/.5),'rgb('+OR+')')}}
  ctx.restore();
- var st=t<3?0:t<5.5?1:2;stageBox(['01 ANVÄNDARE','02 PLATTFORM','03 APPAR'],st,g)}
+ var st=t<3?0:t<5.5?1:2;stageBox(['01 ANVÄNDARE','02 PLATTFORM','03 VERKTYG'],st,g)}
 
 // ---------- KRISHANTERING: radar + beredskapscykel ----------
 var blips=[[.55,.4,0],[.3,2.2,1],[.7,3.9,2],[.45,5.2,3],[.8,.9,4],[.25,4.4,5]];
