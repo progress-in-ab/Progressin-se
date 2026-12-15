@@ -64,18 +64,20 @@ function bygg(t,g){
  ctx.restore();
  stageBox(['01 PROJEKTERING','02 PRODUKTION','03 BESIKTNING'],p<.3?0:p<.82?1:2,g,true)}
 
-// ---------- TECH: plattform med användare, regelverk och appar ----------
-function tech(t,g){
- DK=true;
- ctx.save();ctx.globalAlpha=g;ctx.fillStyle='#0d0e12';ctx.fillRect(R.x-10,R.y-10,R.w+20,R.h+20);
- ctx.beginPath();ctx.rect(R.x-10,R.y-10,R.w+20,R.h+20);ctx.clip();
+function net(t,dk){
+ var c=Math.round(17+221*dk),cs=c+','+c+','+c;
+ ctx.save();ctx.globalAlpha=dk;ctx.fillStyle='#0d0e12';ctx.fillRect(R.x-10,R.y-10,R.w+20,R.h+20);ctx.restore();
+ ctx.save();ctx.beginPath();ctx.rect(R.x-10,R.y-10,R.w+20,R.h+20);ctx.clip();
  var NP=70,PX=[],PY=[],i0;
  for(i0=0;i0<NP;i0++){var h1=Math.sin(i0*12.9898)*43758.5453,h2=Math.sin(i0*78.233)*12345.6789,h3=Math.sin(i0*39.346)*9876.543;h1-=Math.floor(h1);h2-=Math.floor(h2);h3-=Math.floor(h3);
   PX.push(R.x+h1*R.w+Math.sin(t*(.25+h3*.4)+i0)*26);PY.push(R.y+h2*R.h+Math.cos(t*(.2+h1*.4)+i0*1.7)*22)}
  ctx.lineWidth=.7;
- for(i0=0;i0<NP;i0++)for(var j0=i0+1;j0<NP;j0++){var dx=PX[i0]-PX[j0],dy=PY[i0]-PY[j0],dd=Math.sqrt(dx*dx+dy*dy);if(dd<82){ctx.strokeStyle='rgba(235,235,235,'+(.16*(1-dd/82))+')';ctx.beginPath();ctx.moveTo(PX[i0],PY[i0]);ctx.lineTo(PX[j0],PY[j0]);ctx.stroke()}}
- for(i0=0;i0<NP;i0++){ctx.fillStyle=i0%9===0?'rgba('+OR+',.9)':'rgba(235,235,235,'+(.25+.3*((i0*7)%5)/5)+')';ctx.beginPath();ctx.arc(PX[i0],PY[i0],i0%9===0?2.2:1.3,0,6.283);ctx.fill()}
- ctx.restore();
+ for(i0=0;i0<NP;i0++)for(var j0=i0+1;j0<NP;j0++){var dx=PX[i0]-PX[j0],dy=PY[i0]-PY[j0],dd=Math.sqrt(dx*dx+dy*dy);if(dd<82){ctx.strokeStyle='rgba('+cs+','+((.16+.1*(1-dk))*(1-dd/82))+')';ctx.beginPath();ctx.moveTo(PX[i0],PY[i0]);ctx.lineTo(PX[j0],PY[j0]);ctx.stroke()}}
+ for(i0=0;i0<NP;i0++){ctx.fillStyle=i0%9===0?'rgba('+OR+',.9)':'rgba('+cs+','+(.25+.3*((i0*7)%5)/5+.15*(1-dk))+')';ctx.beginPath();ctx.arc(PX[i0],PY[i0],i0%9===0?2.2:1.3,0,6.283);ctx.fill()}
+ ctx.restore()}
+// ---------- TECH: plattform med användare, regelverk och appar ----------
+function tech(t,g){
+ DK=true;
  var x0=R.x,w=R.w,y0=R.y,barH=22,y1=y0+barH+22,y2=H-100,rows=3,gapY=10,rh=(y2-y1-gapY*(rows-1))/rows;
  var nw=w*.27,aw=w*.22,pw=w*.26,px=x0+(w-pw)/2,nx=x0,ax=x0+w-aw;
  ctx.save();ctx.globalAlpha=g;
@@ -132,6 +134,7 @@ function drawFrame(t){
   bygg(t+3.2,gb);ctx.globalAlpha=1;drawLogo(ctx,LG,'PIB',R.x+R.w/2,R.y+R.h/2,Math.min(R.h*.5,R.w*.34),glb);return}
  t=((t%T)+T)%T;var g=(t<.4?t/.4:1)*(t>19.5?1-ease((t-19.5)/.7):1),gl=ease((t-20.5)/.7)*(t>23.3?(T-t)/.7:1);
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
+ if(scene==='tech')net(t,g);
  if(scene==='bygg')bygg(t,g);else if(scene==='tech')tech(t,g);else{kris(t,g);stageBox(rows3,t<5?0:t<13?1:2,g)}
  ctx.globalAlpha=1;drawLogo(ctx,LG,scene==='bygg'?'PIB':scene==='tech'?'PIT':'PIK',R.x+R.w/2,R.y+R.h/2,Math.min(R.h*.5,R.w*.34),gl)}
 var raf,t0=null,run=false;
