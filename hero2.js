@@ -75,7 +75,7 @@ function net(t,dk){
  for(i0=0;i0<NP;i0++)for(var j0=i0+1;j0<NP;j0++){var dx=PX[i0]-PX[j0],dy=PY[i0]-PY[j0],dd=Math.sqrt(dx*dx+dy*dy);if(dd<82){ctx.strokeStyle='rgba('+cs+','+((.16+.1*(1-dk))*(1-dd/82))+')';ctx.beginPath();ctx.moveTo(PX[i0],PY[i0]);ctx.lineTo(PX[j0],PY[j0]);ctx.stroke()}}
  for(i0=0;i0<NP;i0++){ctx.fillStyle=i0%9===0?'rgba('+OR+',.9)':'rgba('+cs+','+(.25+.3*((i0*7)%5)/5+.15*(1-dk))+')';ctx.beginPath();ctx.arc(PX[i0],PY[i0],i0%9===0?2.2:1.3,0,6.283);ctx.fill()}
  // strömmar av prickar
- var NS=6,KD=30,sI,kI;
+ var NS=0,KD=30,sI,kI;
  for(sI=0;sI<NS;sI++){var dir=sI%2?-1:1,by=R.y+R.h*(.1+.16*sI),amp=R.h*(.05+.025*(sI%3)),sp=.045+.012*(sI%4);
   for(kI=0;kI<KD;kI++){var u=(((t*sp*dir+kI/KD+sI*.13)%1)+1)%1,ph=sI*1.7,
    xx=R.x-10+u*(R.w+20),
@@ -85,17 +85,17 @@ function net(t,dk){
    ctx.beginPath();ctx.arc(xx,yy,yel?2.3:1.2+((kI*3)%3)*.35,0,6.283);ctx.fill()}}
  ctx.restore()}
 // ---------- TECH: plattform med användare, regelverk och appar ----------
-function flow(x0,y0,x1,y1,t,seed,n){var dx=x1-x0,dy=y1-y0,L=Math.sqrt(dx*dx+dy*dy)||1,nx=-dy/L,ny=dx/L;
+function flow(x0,y0,x1,y1,t,seed,n,sz){sz=sz||1;var dx=x1-x0,dy=y1-y0,L=Math.sqrt(dx*dx+dy*dy)||1,nx=-dy/L,ny=dx/L;
  for(var k=0;k<n;k++){var u=(((t*.22+k/n+seed*.19)%1)+1)%1,w=Math.sin(u*6.283*2+seed+t*1.2)*3.2*Math.sin(u*3.14159),x=x0+dx*u+nx*w,y=y0+dy*u+ny*w,al=Math.sin(u*3.14159),yel=(k+seed)%3===0;
-  for(var q=1;q<=3;q++){var u2=u-q*.012,w2=Math.sin(u2*6.283*2+seed+t*1.2)*3.2*Math.sin(Math.max(0,u2)*3.14159);ctx.fillStyle=yel?'rgba('+OR+','+(.35*al/q)+')':ink(.3*al/q);ctx.beginPath();ctx.arc(x0+dx*u2+nx*w2,y0+dy*u2+ny*w2,2.2-q*.45,0,6.283);ctx.fill()}
-  ctx.fillStyle=yel?'rgba('+OR+','+al+')':ink(.85*al);ctx.beginPath();ctx.arc(x,y,yel?2.6:1.9,0,6.283);ctx.fill()}}
+  for(var q=1;q<=3;q++){var u2=u-q*.012,w2=Math.sin(u2*6.283*2+seed+t*1.2)*3.2*Math.sin(Math.max(0,u2)*3.14159);ctx.fillStyle=yel?'rgba('+OR+','+(.35*al/q)+')':ink(.3*al/q);ctx.beginPath();ctx.arc(x0+dx*u2+nx*w2,y0+dy*u2+ny*w2,(2.2-q*.45)*sz,0,6.283);ctx.fill()}
+  ctx.fillStyle=yel?'rgba('+OR+','+al+')':ink(.85*al);ctx.beginPath();ctx.arc(x,y,(yel?2.6:1.9)*sz,0,6.283);ctx.fill()}}
 function tech(t,g){
  DK=true;
- var x0=R.x,w=R.w,y0=R.y,barH=22,y1=y0+barH+22,y2=H-100,rows=3,gapY=10,rh=(y2-y1-gapY*(rows-1))/rows;
+ var x0=R.x,w=R.w,y0=R.y,barH=22,y1=y0+barH+40,y2=H-100,rows=3,gapY=10,rh=(y2-y1-gapY*(rows-1))/rows;
  var nw=w*.27,aw=w*.22,pw=w*.26,px=x0+(w-pw)/2,nx=x0,ax=x0+w-aw;
  ctx.save();ctx.globalAlpha=g;
  // regelverk
- var kb=ease((t-.2)/.6);ctx.globalAlpha=g*kb;box(x0,y0,w,barH,.85);tx('REGELVERK OCH SAKKUNNIGGRÄNSSNITT',x0+10,y0+barH*.66,8.5,600,.85);
+ var kb=ease((t-.2)/.6);ctx.globalAlpha=g*kb;BT=true;box(x0,y0,w,barH,.85);BT=false;tx('REGELVERK OCH SAKKUNNIGGRÄNSSNITT',x0+10,y0+barH*.66,8.5,600,.85);
  // kolumnrubriker
  ctx.globalAlpha=g*ease((t-.5)/.5);tx('ANVÄNDARE',nx,y1-8,8,500,.5);tx('PLATTFORM',px,y1-8,8,500,.5);tx('DIGITALA VERKTYG',ax,y1-8,8,500,.5);
  // användare
@@ -107,7 +107,7 @@ function tech(t,g){
  var L=['INSAMLING','STRUKTUR','KONTROLL'];
  for(i=0;i<3;i++){var ly=y1+38+i*((y2-y1-52)/3),lk=ease((t-2.5-i*.3)/.5);ctx.globalAlpha=g*pk*lk;ctx.fillStyle='rgba(232,166,0,.16)';ctx.fillRect(px+10,ly,pw-20,(y2-y1-52)/3-8);ctx.strokeStyle=ink(.55);ctx.lineWidth=1;ctx.strokeRect(px+10,ly,pw-20,(y2-y1-52)/3-8);tx(L[i],px+18,ly+((y2-y1-52)/3-8)*.62,8,500,.75)}
  // regelverk -> plattform
- var rk=cl((t-3.4)/.7);ctx.globalAlpha=g;if(rk>0){orange(px+pw/2,y0+barH,px+pw/2,lerp(y0+barH,y1,rk),1.3)}if(rk>.99){flow(px+pw/2,y0+barH,px+pw/2,y1,t,7,3)}
+ var rk=cl((t-3.4)/.7);ctx.globalAlpha=g;if(rk>0){orange(px+pw/2,y0+barH,px+pw/2,lerp(y0+barH,y1,rk),2.6)}if(rk>.99){flow(px+pw/2,y0+barH,px+pw/2,y1,t,7,3,1.6)}
  // användare -> plattform (pulser)
  for(i=0;i<3;i++){var cy=y1+i*(rh+gapY)+rh/2,kk=cl((t-3-i*.4)/.7);ctx.globalAlpha=g;if(kk>0){line(nx+nw,cy,lerp(nx+nw,px,kk),cy,.55,1);
    if(kk>.99){flow(nx+nw,cy,px,cy,t,i+1,5)}}}
