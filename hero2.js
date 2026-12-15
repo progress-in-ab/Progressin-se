@@ -74,6 +74,15 @@ function net(t,dk){
  ctx.lineWidth=.7;
  for(i0=0;i0<NP;i0++)for(var j0=i0+1;j0<NP;j0++){var dx=PX[i0]-PX[j0],dy=PY[i0]-PY[j0],dd=Math.sqrt(dx*dx+dy*dy);if(dd<82){ctx.strokeStyle='rgba('+cs+','+((.16+.1*(1-dk))*(1-dd/82))+')';ctx.beginPath();ctx.moveTo(PX[i0],PY[i0]);ctx.lineTo(PX[j0],PY[j0]);ctx.stroke()}}
  for(i0=0;i0<NP;i0++){ctx.fillStyle=i0%9===0?'rgba('+OR+',.9)':'rgba('+cs+','+(.25+.3*((i0*7)%5)/5+.15*(1-dk))+')';ctx.beginPath();ctx.arc(PX[i0],PY[i0],i0%9===0?2.2:1.3,0,6.283);ctx.fill()}
+ // strömmar av prickar
+ var NS=6,KD=30,sI,kI;
+ for(sI=0;sI<NS;sI++){var dir=sI%2?-1:1,by=R.y+R.h*(.1+.16*sI),amp=R.h*(.05+.025*(sI%3)),sp=.045+.012*(sI%4);
+  for(kI=0;kI<KD;kI++){var u=(((t*sp*dir+kI/KD+sI*.13)%1)+1)%1,ph=sI*1.7,
+   xx=R.x-10+u*(R.w+20),
+   yy=by+amp*Math.sin(u*6.283*1.2+ph+t*.35)+amp*.45*Math.sin(u*6.283*3.1+t*.7+ph*2)+Math.sin(kI*3.7+t*.9)*4,
+   al=Math.sin(u*3.14159),yel=(kI+sI)%11===0;
+   ctx.fillStyle=yel?'rgba('+OR+','+(.95*al)+')':'rgba('+cs+','+((.35+.35*((kI*5)%4)/4+.15*(1-dk))*al)+')';
+   ctx.beginPath();ctx.arc(xx,yy,yel?2.3:1.2+((kI*3)%3)*.35,0,6.283);ctx.fill()}}
  ctx.restore()}
 // ---------- TECH: plattform med användare, regelverk och appar ----------
 function tech(t,g){
@@ -134,7 +143,7 @@ function drawFrame(t){
   bygg(t+3.2,gb);ctx.globalAlpha=1;drawLogo(ctx,LG,'PIB',R.x+R.w/2,R.y+R.h/2,Math.min(R.h*.5,R.w*.34),glb);return}
  t=((t%T)+T)%T;var g=(t<.4?t/.4:1)*(t>19.5?1-ease((t-19.5)/.7):1),gl=ease((t-20.5)/.7)*(t>23.3?(T-t)/.7:1);
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
- if(scene==='tech')net(t,g);
+ if(scene==='tech'){var dkp=(t<1.6?ease(t/1.6):1)*(t>19.5?1-ease((t-19.5)/.7):1);net(t,dkp);g=g*(t<.5?0:t<1.2?ease((t-.5)/.7):1)}
  if(scene==='bygg')bygg(t,g);else if(scene==='tech')tech(t,g);else{kris(t,g);stageBox(rows3,t<5?0:t<13?1:2,g)}
  ctx.globalAlpha=1;drawLogo(ctx,LG,scene==='bygg'?'PIB':scene==='tech'?'PIT':'PIK',R.x+R.w/2,R.y+R.h/2,Math.min(R.h*.5,R.w*.34),gl)}
 var raf,t0=null,run=false;
