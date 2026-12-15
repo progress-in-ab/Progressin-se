@@ -150,6 +150,7 @@ function drawFrame(t){
  if(scene==='bygg'){var Tb=18.9;t=((t%Tb)+Tb)%Tb;var gb=(t<.4?t/.4:1)*(t>14.4?1-ease((t-14.4)/.7):1),glb=ease((t-15.4)/.7)*(t>18.2?(Tb-t)/.7:1);
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
   bygg(t+3.2,gb);ctx.globalAlpha=1;drawLogo(ctx,LG,'PIB',R.x+R.w/2,R.y+R.h/2,Math.min(R.h*.5,R.w*.34),glb);return}
+ if(mobile&&scene==='tech'){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';net(t,0);ctx.globalAlpha=1;drawLogo(ctx,LG,'PIT',R.x+R.w/2,R.y+R.h/2,Math.min(R.h*.58,R.w*.58),ease(t/1.2));return}
  var tr=t;if(mobile){var Tm=8.9+(T-19.58),uu=((t%Tm)+Tm)%Tm;t=uu<8.9?uu*2.2:19.58+(uu-8.9)}t=((t%T)+T)%T;var g=(t<.4?t/.4:1)*(t>19.5?1-ease((t-19.5)/.7):1),gl=ease((t-20.5)/.7)*(t>T-.7?(T-t)/.7:1);
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
  if(scene==='tech'){var dkp=t<1.2?ease((t+1.6)/2.8):t<19.5?1:t<20.2?1-ease((t-19.5)/.7):t<T-1.6?0:ease((t-(T-1.6))/2.8);net(tr,dkp);g=g*(t<.5?0:t<1.2?ease((t-.5)/.7):1)}
