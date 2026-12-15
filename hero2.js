@@ -64,37 +64,35 @@ function bygg(t,g){
  ctx.restore();
  stageBox(['01 PROJEKTERING','02 PRODUKTION','03 BESIKTNING'],p<.3?0:p<.82?1:2,g,true)}
 
-// ---------- TECH: modell -> kontroll -> rapport ----------
+// ---------- TECH: plattform med användare, regelverk och appar ----------
 function tech(t,g){
- var x0=R.x,w=R.w,y0=R.y+10,bw=w*.26,bh=R.h*.36,gap=(w-3*bw)/2,by=y0+6;
- var X=[x0,x0+bw+gap,x0+2*(bw+gap)];
+ var x0=R.x,w=R.w,y0=R.y,barH=22,y1=y0+barH+22,y2=H-100,rows=3,gapY=10,rh=(y2-y1-gapY*(rows-1))/rows;
+ var nw=w*.27,aw=w*.22,pw=w*.26,px=x0+(w-pw)/2,nx=x0,ax=x0+w-aw;
  ctx.save();ctx.globalAlpha=g;
- var labels=['IFC-MODELL','KONTROLL','RAPPORT'];
- for(var i=0;i<3;i++){var k=ease((t-.3-i*.5)/.6);ctx.globalAlpha=g*k;box(X[i],by,bw,bh,.85);tx(labels[i],X[i]+8,by+14,9,600,.9);
-  if(i<2){var xa=X[i]+bw,xb=X[i+1],kk=cl((t-1.2-i*.7)/.7);if(kk>0){var ex=lerp(xa,xb,kk);orange(xa,by+bh/2,ex,by+bh/2,1.2);if(kk>.99){ctx.fillStyle='rgb('+OR+')';ctx.beginPath();ctx.moveTo(xb,by+bh/2);ctx.lineTo(xb-6,by+bh/2-3.5);ctx.lineTo(xb-6,by+bh/2+3.5);ctx.fill()}}}}
- ctx.globalAlpha=g;
- // modell-ikon (isometrisk låda)
- var cx=X[0]+bw/2,cy=by+bh/2+8,s=Math.min(bw,bh)*.22,a=t*.5;
- function iso(x,y,z){var u=Math.cos(a)*x-Math.sin(a)*y,v=Math.sin(a)*x+Math.cos(a)*y;return[cx+u*s,cy+v*s*.5-z*s*.9]}
- var P=[[-1,-1],[1,-1],[1,1],[-1,1]];ctx.strokeStyle=ink(.85);ctx.lineWidth=1.1;
- [0,1.4].forEach(function(z){ctx.beginPath();P.forEach(function(q,j){var r=iso(q[0],q[1],z);j?ctx.lineTo(r[0],r[1]):ctx.moveTo(r[0],r[1])});ctx.closePath();ctx.stroke()});
- P.forEach(function(q){var r0=iso(q[0],q[1],0),r1=iso(q[0],q[1],1.4);line(r0[0],r0[1],r1[0],r1[1],.85,1.1)});
- // kontrolltabell
- var rows=[['IfcWall','Material'],['IfcColumn','Bärförmåga'],['IfcDoor','Brandklass'],['IfcSlab','Tjocklek'],['IfcDuctSegment','System']];
- var ry=by+26,rh=Math.min(15,(bh-30)/rows.length);
- rows.forEach(function(r,i){var y=ry+i*rh,k=ease((t-3-i*1.3)/.5),done=cl((t-3.4-i*1.3)/.5);
-  ctx.globalAlpha=g*(.3+.7*k);tx(r[0],X[1]+8,y+rh*.7,8,600,.85);tx(r[1],X[1]+bw*.52,y+rh*.7,8,400,.6);
-  ctx.globalAlpha=g;if(done>0){if(i===2&&t>3.4+i*1.3){ctx.fillStyle='rgb('+OR+')';ctx.font='700 10px Poppins,sans-serif';ctx.textAlign='right';ctx.fillText('!',X[1]+bw-10,y+rh*.75)}else chk(X[1]+bw-18,y+3,8,done)}});
- // rapport
- var rp=cl((t-9)/5);for(i=0;i<6;i++){var yy=by+30+i*(bh-38)/6,ww=(bw-24)*(i%3===2?.6:1),k=cl(rp*6-i);ctx.strokeStyle=ink(.7);ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(X[2]+12,yy);ctx.lineTo(X[2]+12+ww*k,yy);ctx.stroke()}
- if(rp>=1){chk(X[2]+bw-22,by+5,10,ease((t-14.2)/.5),'rgb('+OR+')')}
- // dataström
- var fy=by+bh+22;
- line(X[0],fy,X[2]+bw,fy,.2,1);
- for(i=0;i<9;i++){var q=((t*.12+i/9)%1),xx=X[0]+q*(X[2]+bw-X[0]);ctx.fillStyle=i%4===0?'rgb('+OR+')':ink(.7);ctx.fillRect(xx-2,fy-2,4,4)}
- tx('MODELLDATA → KONTROLL → RAPPORT',X[0],fy+18,8,500,.5);
+ // regelverk
+ var kb=ease((t-.2)/.6);ctx.globalAlpha=g*kb;box(x0,y0,w,barH,.85);tx('REGELVERK OCH SAKKUNNIGGRÄNSSNITT',x0+10,y0+barH*.66,8.5,600,.85);
+ // kolumnrubriker
+ ctx.globalAlpha=g*ease((t-.5)/.5);tx('ANVÄNDARE',nx,y1-8,8,500,.5);tx('PLATTFORM',px,y1-8,8,500,.5);tx('APPAR',ax,y1-8,8,500,.5);
+ // användare
+ var U=[['FASTIGHETSÄGARE','Skyddsrum i förvaltning'],['SKYDDSRUMSSAKKUNNIG','Statusbesiktning'],['BYGGPROJEKT','Nyproduktion av skyddsrum']];
+ for(var i=0;i<3;i++){var yy=y1+i*(rh+gapY),k=ease((t-.8-i*.5)/.6);ctx.globalAlpha=g*k;box(nx,yy,nw,rh,.85);tx(U[i][0],nx+9,yy+rh*.42,8.5,600,.9);tx(U[i][1],nx+9,yy+rh*.42+13,8,400,.6)}
+ // plattform
+ var pk=ease((t-2)/.7);ctx.globalAlpha=g*pk;box(px,y1,pw,y2-y1,.9);
+ tx('PROGRESS IN TECH',px+10,y1+18,9,700,.95);
+ var L=['DATA','DOKUMENT','UPPFÖLJNING'];
+ for(i=0;i<3;i++){var ly=y1+38+i*((y2-y1-52)/3),lk=ease((t-2.5-i*.3)/.5);ctx.globalAlpha=g*pk*lk;ctx.strokeStyle=ink(.55);ctx.lineWidth=1;ctx.strokeRect(px+10,ly,pw-20,(y2-y1-52)/3-8);tx(L[i],px+18,ly+((y2-y1-52)/3-8)*.62,8,500,.75)}
+ // regelverk -> plattform
+ var rk=cl((t-3.4)/.7);ctx.globalAlpha=g;if(rk>0){orange(px+pw/2,y0+barH,px+pw/2,lerp(y0+barH,y1,rk),1.3)}
+ // användare -> plattform (pulser)
+ for(i=0;i<3;i++){var cy=y1+i*(rh+gapY)+rh/2,kk=cl((t-3-i*.4)/.7);ctx.globalAlpha=g;if(kk>0){line(nx+nw,cy,lerp(nx+nw,px,kk),cy,.55,1);
+   if(kk>.99){var u=((t*.35+i*.33)%1);ctx.fillStyle='rgb('+OR+')';ctx.fillRect(lerp(nx+nw,px,u)-2.5,cy-2.5,5,5)}}}
+ // plattform -> appar
+ var AP=['P1','P2','P3'];
+ for(i=0;i<3;i++){var cy2=y1+i*(rh+gapY)+rh/2,k2=cl((t-5.2-i*.5)/.7),kb2=ease((t-5.8-i*.5)/.6);ctx.globalAlpha=g;if(k2>0){orange(px+pw,cy2,lerp(px+pw,ax,k2),cy2,1.3)}
+   ctx.globalAlpha=g*kb2;box(ax,y1+i*(rh+gapY),aw,rh,.85);tx(AP[i],ax+10,y1+i*(rh+gapY)+rh*.55,17,600,.95);tx('APP',ax+aw-9,y1+i*(rh+gapY)+rh*.42,7.5,500,.5,'right');
+   if(t>8+i*.6){chk(ax+aw-22,y1+i*(rh+gapY)+rh-20,10,ease((t-8-i*.6)/.5),'rgb('+OR+')')}}
  ctx.restore();
- var st=t<3?0:t<9?1:2;stageBox(['01 IFC-MODELL','02 KONTROLL','03 RAPPORT'],st,g)}
+ var st=t<3?0:t<5.5?1:2;stageBox(['01 ANVÄNDARE','02 PLATTFORM','03 APPAR'],st,g)}
 
 // ---------- KRISHANTERING: radar + beredskapscykel ----------
 var blips=[[.55,.4,0],[.3,2.2,1],[.7,3.9,2],[.45,5.2,3],[.8,.9,4],[.25,4.4,5]];
