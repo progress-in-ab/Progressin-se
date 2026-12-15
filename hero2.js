@@ -134,11 +134,11 @@ function kris(t,g){
  ctx.fillStyle=ink(.9);ctx.beginPath();ctx.arc(cx,cy,3,0,6.283);ctx.fill();
  // faser och avstämning
  var SEQ=[['H','FÖRE KRISEN',1],['I','Risk och sårbarhet',1.5],['I','Resurser och planer',2.8],['I','Övning',4.1],
-  ['H','UNDER OCH STRAX EFTER',5.6],['I','Avlastande samtal, individuellt',6.1],['I','Avlastande samtal, grupp',7.4],
-  ['H','EFTER KRISEN',9],['I','Åter till verksamheten',9.5],['I','Stärkt krishantering',10.8]];
- if(!mobile){var lx=cx+r+30,tot=0;SEQ.forEach(function(q){tot+=q[0]==='H'?28:22});var yy=cy-tot/2-22;
+  ['H','UNDER OCH STRAX EFTER',5.6],['I','Situationsanpassad krishantering',6.1],['I','Avlastande samtal, individuellt',7.4],['I','Avlastande samtal, grupp',8.7],
+  ['H','EFTER KRISEN',10.3],['I','Åter till verksamheten',10.8],['I','Stärkt krishantering',12.1]];
+ if(!mobile){var lx=cx+r+30,tot=0;SEQ.forEach(function(q){tot+=q[0]==='H'?28:22});var yy=cy-tot/2-30;
   SEQ.forEach(function(q){var k=ease((t-q[2])/.6);
-   if(q[0]==='H'){yy+=(yy>cy-tot/2-21?4:0);ctx.globalAlpha=g*k;tx(q[1],lx,yy+9,8.5,600,.5);ctx.strokeStyle=ink(.25*k);ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(lx,yy+15);ctx.lineTo(lx+190,yy+15);ctx.stroke();yy+=24}
+   if(q[0]==='H'){yy+=(yy>cy-tot/2-29?4:0);ctx.globalAlpha=g*k;tx(q[1],lx,yy+9,8.5,600,.5);ctx.strokeStyle=ink(.25*k);ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(lx,yy+15);ctx.lineTo(lx+190,yy+15);ctx.stroke();yy+=24}
    else{var d=cl((t-q[2]-.5)/.5);ctx.globalAlpha=g*(.25+.75*k)*(t<q[2]-.3?0:1);ctx.strokeStyle=ink(.85);ctx.lineWidth=1.1;ctx.strokeRect(lx,yy,12,12);
     ctx.globalAlpha=g;if(d>0)chk(lx+2,yy+1,9,d,'rgb('+OR+')');
     ctx.globalAlpha=g*k;tx(q[1],lx+22,yy+10,10,500,.85);yy+=22}
@@ -153,7 +153,7 @@ function drawFrame(t){
  var tr=t;t=((t%T)+T)%T;var g=(t<.4?t/.4:1)*(t>19.5?1-ease((t-19.5)/.7):1),gl=ease((t-20.5)/.7)*(t>23.3?(T-t)/.7:1);
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,RW,RH);ctx.setTransform(dpr*K,0,0,dpr*K,OX*dpr,OY*dpr);ctx.lineJoin='round';
  if(scene==='tech'){var dkp=t<1.2?ease((t+1.6)/2.8):t<19.5?1:t<20.2?1-ease((t-19.5)/.7):t<22.4?0:ease((t-22.4)/2.8);net(tr,dkp);g=g*(t<.5?0:t<1.2?ease((t-.5)/.7):1)}
- if(scene==='bygg')bygg(t,g);else if(scene==='tech')tech(t,g);else{kris(t,g);stageBox(rows3,t<5.4?0:t<8.8?1:2,g)}
+ if(scene==='bygg')bygg(t,g);else if(scene==='tech')tech(t,g);else{kris(t,g);stageBox(rows3,t<5.4?0:t<10?1:2,g)}
  ctx.globalAlpha=1;drawLogo(ctx,LG,scene==='bygg'?'PIB':scene==='tech'?'PIT':'PIK',R.x+R.w/2,R.y+R.h/2,Math.min(R.h*.5,R.w*.34),gl)}
 var raf,t0=null,run=false;
 function loop(ts){if(!run)return;if(t0===null)t0=ts;drawFrame((ts-t0)/1000);raf=requestAnimationFrame(loop)}
