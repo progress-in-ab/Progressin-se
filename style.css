@@ -132,6 +132,9 @@ nav a[href="index.html"]{display:inline-block;margin-left:0;font-size:15px;font-
 .partners{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:28px 56px}
 .partners li{display:flex;align-items:center;height:52px}
 .partners img{height:100%;width:auto;max-width:190px;object-fit:contain;opacity:.78}
+.partners a{display:flex;align-items:center;height:100%}
+.partners a img{transition:opacity .2s}
+.partners a:hover img,.partners a:focus-visible img{opacity:1}
 .partners li.txt{font-weight:700;letter-spacing:.06em;font-size:22px;text-transform:uppercase;opacity:.78}
 @media(max-width:700px){.partners{gap:22px 32px}.partners li{height:40px}.partners img{max-width:140px}}
 .refs li{display:flex;gap:24px;align-items:flex-start}
