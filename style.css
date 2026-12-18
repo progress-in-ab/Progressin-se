@@ -135,6 +135,7 @@ nav a[href="index.html"]{display:inline-block;margin-left:0;font-size:15px;font-
 .partners a{display:flex;align-items:center;height:100%}
 .partners a img{transition:opacity .2s}
 .partners a:hover img,.partners a:focus-visible img{opacity:1}
+.lead + .partners{margin-top:36px}
 .partners li.txt{font-weight:700;letter-spacing:.06em;font-size:22px;text-transform:uppercase;opacity:.78}
 @media(max-width:700px){.partners{gap:22px 32px}.partners li{height:40px}.partners img{max-width:140px}}
 .refs li{display:flex;gap:24px;align-items:flex-start}
@@ -143,3 +144,10 @@ nav a[href="index.html"]{display:inline-block;margin-left:0;font-size:15px;font-
 .refs li:not(:has(.rl))>div{margin-left:164px}
 @media(max-width:700px){.refs li{gap:14px}.refs .rl{width:84px;height:44px}.refs li:not(:has(.rl))>div{margin-left:98px}}
 .refs{grid-template-columns:1fr}.refs li:not(:has(.rl))>div{margin-left:164px}
+
+/* Nätverk (krishantering): logga till höger om texten */
+#natverk .wrap{display:grid;grid-template-columns:1fr auto;column-gap:64px;align-items:center}
+#natverk h2{grid-column:1/-1}
+#natverk .lead{margin-bottom:0}
+#natverk .lead + .partners{margin-top:0}
+@media(max-width:700px){#natverk .wrap{grid-template-columns:1fr}#natverk .lead + .partners{margin-top:28px}}
