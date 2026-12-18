@@ -1,0 +1,42 @@
+<!--
+  SAMARBETSPARTNERS – klickbara logotyper
+  ---------------------------------------
+  Ersätt din nuvarande "Samarbetspartners"-sektion med blocket nedan.
+  Byt src="..." till sökvägen där DINA logotypfiler redan ligger i repot
+  (behåll filnamnen du har idag – bara <a>-taggarna runt bilderna är nytt).
+  Kunder (Region Norrbotten, Lulebo m.fl.) ska INTE ha länkar.
+  Eskarp: LinkedIn-profil tills vidare – byt när företagssida finns.
+-->
+<section class="partners">
+  <h2>Samarbetspartners</h2>
+  <div class="partner-logos">
+    <a href="https://roslov.se/" target="_blank" rel="noopener" title="Roslöv">
+      <img src="images/roslov.png" alt="Roslöv">
+    </a>
+    <a href="https://www.skyddsrum.nu" target="_blank" rel="noopener" title="Skyddsrumsprojekt i Luleå AB">
+      <img src="images/skyddsrumsprojekt.png" alt="Skyddsrumsprojekt i Luleå AB">
+    </a>
+    <a href="https://skyddsrumsspecialisten.se/" target="_blank" rel="noopener" title="Skyddsrumsspecialisten">
+      <img src="images/skyddsrumsspecialisten.png" alt="Skyddsrumsspecialisten">
+    </a>
+    <a href="https://skyddsrum.eu/" target="_blank" rel="noopener" title="Skyddsprodukter i Sverige AB">
+      <img src="images/skyddsprodukter.png" alt="Skyddsprodukter i Sverige AB">
+    </a>
+    <a href="https://www.linkedin.com/in/erik-olsson-4146a815b/" target="_blank" rel="noopener" title="Eskarp">
+      <img src="images/eskarp.png" alt="Eskarp">
+    </a>
+    <a href="https://starkkonstruktion.se/" target="_blank" rel="noopener" title="Stark Konstruktion">
+      <img src="images/stark-konstruktion.png" alt="Stark Konstruktion">
+    </a>
+  </div>
+</section>
+
+<!--
+  Valfri CSS (lägg i din stilmall). Behövs bara om länkarna
+  ändrar utseendet på logotyperna, t.ex. blå ram eller understrykning.
+-->
+<style>
+  .partner-logos a { display: inline-block; text-decoration: none; border: 0; }
+  .partner-logos a img { display: block; transition: opacity .2s; }
+  .partner-logos a:hover img { opacity: .7; }
+</style>
